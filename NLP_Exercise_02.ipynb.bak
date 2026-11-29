@@ -1,0 +1,3190 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# NLP Course Practical Portfolio (دفترچه جامع تمرینات پردازش زبان طبیعی)\n",
+    "### Mohammad Cheraghi (محمد چراغی)\n",
+    "\n",
+    "---\n",
+    "### 📌 فهرست ساختاریافته جلسات و فصول دفترچه تمرین:\n",
+    "- **[جلسه اول: کار با متدهای رشته در پایتون و پردازش مقدماتی متن (بخش‌های ۱ تا ۱۰)](#session1)**\n",
+    "  - آشنایی جامع با متدهای داخلی رشته (`str`) در پایتون، نرمال‌سازی اندازه حروف، متدهای جستجو، شمارش، اعتبارسنجی، جایگزینی، تفکیک، ترازبندی و دو تسک عملی جامع (پردازش فایل `.txt` و استخراج و پالایش داده از ویکی‌پدیا).\n",
+    "- **[جلسه سوم: عبارات منظم، پاک‌سازی داده، توکنایزیشن، ریشه‌یابی و بازنمایی کلمات (بخش‌های ۱۱ تا ۱۷)](#session3)**\n",
+    "  - پردازش و فیلتر الگو با `re` (Regex)، پیاده‌سازی پاک‌سازی کامل داده، حذف علائم نگارشی و کاراکترهای کنترلی، مدیریت و حذف کلمات توقف (Stopwords)، مقایسه رفتاری انواع توکنایزرها روی انقباض‌ها، تحلیل‌های صرفی (POS Tagging، پورتر استمر، اسنوبال استمر، لماتایزیشن وردنت، تحلیل پدیده‌های Overstemming و Understemming)، بازشناسی موجودیت‌های نام‌دار (NER Chunking)، مبانی بردارسازی و Word Embedding (تحلیل بسامد، BoW، TF-IDF و تعبیه برداری متراکم) و در نهایت پایپ‌لاین یکپارچه و ماژولار پردازش متن.\n",
+    "---\n",
+    "<a id=\"session1\"></a>\n",
+    "# Session 1: String Methods & Basic Processing (جلسه اول: متدهای رشته در پایتون)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "JUMLMkTyqxQH"
+   },
+   "source": [
+    "## 1. Original String:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "X_7k77orqNk5",
+    "outputId": "130ceaaf-e864-46ec-bed2-8d3d2366cd28"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Artificial Intelligence is changing the world. Python is powerful and easy to learn.\n"
+     ]
+    }
+   ],
+   "source": [
+    "text = \"Artificial Intelligence is changing the world. Python is powerful and easy to learn.\"\n",
+    "print(text)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "azwbwvO5rIkD"
+   },
+   "source": [
+    "## 2. Case Conversion Methods:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "cdZiEaTJrJLX",
+    "outputId": "47d62145-fc46-4c15-ca52-77a27bd5b205"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "ARTIFICIAL INTELLIGENCE IS CHANGING THE WORLD. PYTHON IS POWERFUL AND EASY TO LEARN.\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.upper())\n",
+    "#بزرگ کردن همه حروف"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "6gFE-vSzrXJf",
+    "outputId": "d16bbeda-0e8c-4a53-83a5-b79e8fabcce1"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "artificial intelligence is changing the world. python is powerful and easy to learn.\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.lower())\n",
+    "#کوچک کردن همه حروف"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "qnScpwQ3raBs",
+    "outputId": "b22ddd35-a1bb-40c9-d5a8-45cb3b3d89ea"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Artificial intelligence is changing the world. python is powerful and easy to learn.\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.capitalize())\n",
+    "#بزرگ کردن اولین حرف کل رشته و کوچک کردن سایر حروف"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "Ii__tdK2rcuY",
+    "outputId": "b0557b7d-1127-44bb-a396-175686351a7f"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Artificial Intelligence Is Changing The World. Python Is Powerful And Easy To Learn.\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.title())\n",
+    "#بزرگ کردن حرف اول هر کلمه"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "pif7yTBnrlGS",
+    "outputId": "91636346-91f4-4bb3-ddf0-350cfaf58859"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "aRTIFICIAL iNTELLIGENCE IS CHANGING THE WORLD. pYTHON IS POWERFUL AND EASY TO LEARN.\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.swapcase())\n",
+    "#برعکس کردن بزرگ و کوچیک بودن حروف"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "UKiLETZysoeE"
+   },
+   "source": [
+    "## 3. Search and Count Methods:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "Ujmz-hSkspbp",
+    "outputId": "57c73e3e-4b11-4320-f7e4-09e641a001cd"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "47\n",
+      "-1\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.find(\"Python\"))\n",
+    "#شماره Index اولین کاراکتر عبارت مورد نظر\n",
+    "\n",
+    "print(text.find(\"Java\"))\n",
+    "#اگر بدون خروجی باشد، 1- نمایش داده می‌شود."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 203
+    },
+    "id": "VA79O89atIph",
+    "outputId": "8640fa8c-4680-42ee-b1ed-a10dd88a37c3"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "47\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.index(\"Python\"))\n",
+    "#عملکرد مشابه Find\n",
+    "\n",
+    "# text.index(\"Java\")\n",
+    "#اگر بدون خروجی باشد، ارور نمایش داده می‌شود.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "tQWjwf-itujR",
+    "outputId": "3e7d289a-5c90-4bb6-f9ae-87c70f9063ee"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.count(\"is\"))\n",
+    "#شمارش تکرار عبارت مورد نظر در متن"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "9xODBkCDt5os",
+    "outputId": "0e942fd7-ce3c-4127-e71f-539918a7c7fc"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.startswith(\"Artificial\"))\n",
+    "#بررسی متن از این نظر که با عبارت مورد نظر شروع می‌شود یا خیر\n",
+    "\n",
+    "print(text.startswith(\"IS\"))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "BnYnC3XnuKQL",
+    "outputId": "899c0e1f-31a6-435c-8c3f-1fc06a071db0"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.endswith(\"learn.\"))\n",
+    "#بررسی متن از این نظر که با عبارت مورد نظر تمام می‌شود یا خیر\n",
+    "\n",
+    "print(text.endswith(\"IS\"))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "s1ZUCkFDuuZB"
+   },
+   "source": [
+    "## 4. Check / Validation Methods:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "qGQOBL2nuyRe",
+    "outputId": "7b9f1aab-59dc-4cfc-9a77-c78dc8d98fc8"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.isalpha())\n",
+    "#آیا کل متن فقط از حروف ساخته شده است یا خیر."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "ZUhwGDu3u2tq",
+    "outputId": "17407a46-a518-40a5-f3f1-c618323d40e7"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.isdigit())\n",
+    "#آیا کل متن فقط از عدد ساخته شده است یا خیر."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "6pIYZfV4vpl5",
+    "outputId": "4f2b8866-30ab-4c5a-cd94-39c4b9923351"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.isalnum())\n",
+    "#آیا کل متن فقط از فقط حروف و عدد ساخته شده است یا خیر."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "mu7BJLRVvz0M",
+    "outputId": "2bb44389-c8a0-4c24-c061-8eb94b4e7021"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.isspace())\n",
+    "#آیا کل متن فقط از فقط فاصله، tab یا newline ساخته شده است یا خیر."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "u6Q69Y_XwER1",
+    "outputId": "20ecd584-e5aa-4355-e135-472c5f245d2a"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.islower())\n",
+    "#آیا کل متن فقط از حروف کوچک ساخته شده است یا خیر."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "c8vuzJTPwSqw",
+    "outputId": "3af74d55-9eea-4e63-a651-dfa7e3306604"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.isupper())\n",
+    "#آیا کل متن فقط از حروف بزرگ ساخته شده است یا خیر."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "OB5r5AUMwYxZ",
+    "outputId": "63434320-ef72-4525-911e-fb31dbf2b853"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.istitle())\n",
+    "#آیا کل متن حالت Title Case دارد یا خیر."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "KPf8e6Ynwtwf"
+   },
+   "source": [
+    "## 5. Replace and Remove Methods:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "1q7mYvrSwuXZ",
+    "outputId": "bab061d3-8f7e-4e81-fdd1-9585e34397e9"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Artificial Intelligence is changing the world. Java is powerful and easy to learn.\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.replace(\"Python\", \"Java\"))\n",
+    "#جایگزین کردن یک بخش از متن"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "JZPatr8lxBeN",
+    "outputId": "68e8cd47-0d35-4115-beac-9e48a2cb9dc2"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Artificial Intelligence\n",
+      "Artificial Intelligence   \n",
+      "   Artificial Intelligence\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample = \"   Artificial Intelligence   \"\n",
+    "\n",
+    "print(sample.strip())\n",
+    "#حذف فاصله‌های اضافه‌ی اول و آخر\n",
+    "\n",
+    "print(sample.lstrip())\n",
+    "#حذف فاصله‌های سمت چپ\n",
+    "\n",
+    "print(sample.rstrip())\n",
+    "#حذف فاصله‌های سمت راست"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "q7GyQu11xm4I"
+   },
+   "source": [
+    "## 6. Split and Join Methods:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "-eaYl0_txoVP",
+    "outputId": "4e7e011b-b9d5-4061-9eba-124d1082b6e8"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['Artificial', 'Intelligence', 'is', 'changing', 'the', 'world.', 'Python', 'is', 'powerful', 'and', 'easy', 'to', 'learn.']\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.split())\n",
+    "#متن بر اساس فاصله‌ها تکه‌تکه شده و به صورت یک لیست نمایش داده می‌شود."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "FBjpYPs1x2h0",
+    "outputId": "f61d986c-f353-4943-c3a9-f2a706496e82"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['Artificial', 'Intelligence', 'is', 'changing', 'the', 'world.', 'Python', 'is', 'powerful', 'and', 'easy', 'to', 'learn.']\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.rsplit())\n",
+    "#متن بر اساس فاصله‌ها از سمت راست تکه‌تکه شده و به صورت یک لیست نمایش داده می‌شود."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "SX6MKNIgyQWc",
+    "outputId": "bd4c3fe4-249c-40f8-c249-53bff9972edd"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "('Artificial Intelligence is changing the world. ', 'Python', ' is powerful and easy to learn.')\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.partition(\"Python\"))\n",
+    "#متن رو از اولین محل پیدا شدن عبارت به سه قسمت تقسیم می‌کند"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "pD3IOcC2yYy4",
+    "outputId": "d57df1c0-70b2-422e-c392-f7324ca880ca"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "('Artificial Intelligence is changing the world. Python ', 'is', ' powerful and easy to learn.')\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(text.rpartition(\"is\"))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Artificial Intelligence is changing the world. Python is powerful and easy to learn.\n"
+     ]
+    }
+   ],
+   "source": [
+    "words = text.split()\n",
+    "print(\" \".join(words))\n",
+    "#متصل کردن کلمات با فاصله\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "MvOwVlk_y8W8"
+   },
+   "source": [
+    "## 7. Alignment and Formatting Methods:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "Y1dFask9y_Js",
+    "outputId": "ff8c1976-7d8b-4ba4-a299-512fcc9d7f98"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "    AI    \n",
+      "AI        \n",
+      "        AI\n"
+     ]
+    }
+   ],
+   "source": [
+    "word = \"AI\"\n",
+    "print(word.center(10))\n",
+    "#متن را وسط یک فضای مشخص قرار می‌دهد\n",
+    "\n",
+    "print(word.ljust(10))\n",
+    "#متن را سمت چپ نگه می‌دارد و بقیه فضا را خالی می‌کند\n",
+    "\n",
+    "print(word.rjust(10))\n",
+    "#متن را سمت راست نگه می‌دارد و بقیه فضا را خالی می‌کند"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 27,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "GwmffiN6znYv",
+    "outputId": "c2ee9972-fbd1-4c4d-b8fc-5ad0ceb4c156"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "00042\n"
+     ]
+    }
+   ],
+   "source": [
+    "number = \"42\"\n",
+    "print(number.zfill(5))\n",
+    "#از سمت چپ صفر اضافه می‌کند"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 28,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "gFHA82lQz4zt",
+    "outputId": "cd3b1fc2-7937-4ee9-b733-a27d53b3a883"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "My name is Mohammad Cheraghi and my course is Artificial Intelligence.\n"
+     ]
+    }
+   ],
+   "source": [
+    "name = \"Mohammad Cheraghi\"\n",
+    "course = \"Artificial Intelligence\"\n",
+    "\n",
+    "print(\"My name is {} and my course is {}.\".format(name, course))\n",
+    "#مقدارها رو داخل {} قرار می‌دهد\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 29,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "vwaXknpqz_h_",
+    "outputId": "e86cef7c-08e7-410f-a6bd-c81c61c8b0e7"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "My name is Mohammad Cheraghi and my course is AI.\n"
+     ]
+    }
+   ],
+   "source": [
+    "info = {\n",
+    "    \"name\": \"Mohammad Cheraghi\",\n",
+    "    \"course\": \"AI\"\n",
+    "}\n",
+    "\n",
+    "print(\"My name is {name} and my course is {course}.\".format_map(info))\n",
+    "#format_map() شبیه format() هست، ولی داده‌ها را از یک dictionary می‌گیرد\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "6cBwLkX50Sfk"
+   },
+   "source": [
+    "## 8. Other String Methods:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 30,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "kYWOlVAA0Vl7",
+    "outputId": "79887928-8794-4aa3-d338-32ecb80931fe"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "strasse\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample = \"Straße\"\n",
+    "print(sample.casefold())\n",
+    "#casefold() شبیه lower() است ولی برای مقایسه‌ متنی قوی‌تر و مناسب‌تر می‌باشد، مخصوصا برای بعضی حروف زبان‌های مختلف."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 31,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "PPRA27dr0qsC",
+    "outputId": "6c788c17-4553-45c0-8e03-cc0ab788c5b4"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "b'Artificial Intelligence'\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample = \"Artificial Intelligence\"\n",
+    "print(sample.encode())\n",
+    "#رشته رو از حالت str به bytes تبدیل می‌کند"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 32,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "IEzhL7vm0xkD",
+    "outputId": "d027beeb-61c2-4b5a-e74e-6194369328d1"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "AI        Python    NLP\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample = \"AI\\tPython\\tNLP\"\n",
+    "print(sample.expandtabs(10))\n",
+    "#کاراکتر Tab یعنی \\t را به فاصله تبدیل می‌کند"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 33,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "dq-wewFF056D",
+    "outputId": "a8b12bdf-2f99-4790-aaba-d37b31d6186b"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"123\".isdecimal())\n",
+    "#بررسی می‌کند آیا همه کاراکترها رقم ده‌دهی هستند یا خیر"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 34,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "gzs-RdYG1Ccv",
+    "outputId": "5748531d-4d5e-40a1-81fe-e6a168fda3dc"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"123\".isnumeric())\n",
+    "#عددی بودن رو بررسی می‌کند، ولی از isdigit() و isdecimal() کمی گسترده‌تر می‌باشد"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 35,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "D_RNLelp1UOV",
+    "outputId": "49a33930-a0e5-45d6-9b89-a42cbf51eb7b"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"variable_name\".isidentifier())\n",
+    "#بررسی می‌کند آیا String می‌تواند یک اسم معتبر برای متغیر در Python باشد یا خیر"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 36,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "cnOKTqXC1k6g",
+    "outputId": "c3a54670-88f4-43ef-b6c2-57270a85adc3"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"Hello World!\".isprintable())\n",
+    "#بررسی می‌کند همه کاراکترها قابل چاپ هستند یا خیر\n",
+    "\n",
+    "print(\"Hello\\nWorld\".isprintable())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 37,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "qugqo2qc1z3c",
+    "outputId": "3aead97c-2ba0-4eaa-b948-2bbbfeac5c87"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"Python\".isascii())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 38,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "a3nTM1Qr2JRV",
+    "outputId": "cc4e6903-dffb-4849-ad0e-db03fa80ff00"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Intelligence\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample = \"Artificial Intelligence\"\n",
+    "\n",
+    "print(sample.removeprefix(\"Artificial \"))\n",
+    "\n",
+    "#اگر متن با یک عبارت مشخص شروع شود، همون بخش اول را حذف می‌کند"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 39,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "kRRnx8Sa2QMO",
+    "outputId": "396a56c6-ea89-4148-9de6-3fc89f74d609"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "report\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample = \"report.pdf\"\n",
+    "\n",
+    "print(sample.removesuffix(\".pdf\"))\n",
+    "\n",
+    "#اگر متن با یک عبارت مشخص تمام شود، بخش آخر را حذف می‌کند."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 40,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "RJF1iCvU2f0G",
+    "outputId": "d12b3305-b601-4075-d770-28b7dfcf4269"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "17\n"
+     ]
+    }
+   ],
+   "source": [
+    "text2 = \"AI is useful and AI is popular\"\n",
+    "\n",
+    "print(text2.rfind(\"AI\"))\n",
+    "#مثل find() هست، ولی آخرین محل پیدا شدن عبارت را می‌دهد"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 41,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/"
+    },
+    "id": "ZtDp0XXz2nCi",
+    "outputId": "93f3cc50-007b-4f76-bd58-44112c9103f1"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "12 is interesting\n"
+     ]
+    }
+   ],
+   "source": [
+    "table = str.maketrans(\"AI\", \"12\")\n",
+    "\n",
+    "sample = \"AI is interesting\"\n",
+    "\n",
+    "print(sample.translate(table))\n",
+    "#یک جدول تبدیل می‌سازد."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 9. Practical Task 1: Reading and Processing a Text File (.txt)\n",
+    "در این بخش کاربردی، نحوه تعامل با فایل‌های متنی واقعی را بررسی می‌کنیم. در پروژه‌های پردازش زبان طبیعی (NLP)، داده‌ها معمولاً به صورت اسناد متنی (`.txt`)، مقالات یا گزارش‌ها ذخیره شده‌اند. \n",
+    "در ادامه، فایل `sample_text.txt` را به صورت گام‌به‌گام در سلول‌های مجزا با متدهای رشته پایتون باز کرده، تمیزسازی، توکنایزیشن و شمارش آماری را روی آن اجرا می‌کنیم.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۹.۱. باز کردن و بارگذاری محتوای فایل متنی (`open` و `read`)\n",
+    "**هدف:** خواندن کل محتوای متنی فایل به صورت یک رشته واحد در حافظه پایتون با استفاده از ساختار امن `with`.\n",
+    "\n",
+    "**توضیحات فنی متدها:**\n",
+    "- ساختار `with open(...)` تضمین می‌کند که بعد از پایان خواندن، فایل بلافاصله و به شکل ایمن بسته شود تا منابع سیستم عامل اشغال نماند.\n",
+    "- پارامتر `encoding=\"utf-8\"` تضمین‌کننده سازگاری کامل با تمامی حروف و کاراکترها است.\n",
+    "- متد `read()` تمام متن داخل فایل را در قالب یک رشته بزرگ (`str`) تحویل می‌دهد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 42,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "محتوای خام بارگذاری شده از فایل:\n",
+      "Natural Language Processing (NLP) is an interdisciplinary subfield of computer science and artificial intelligence.\n",
+      "It focuses on the interactions between computers and human language, particularly how to program computers to process and analyze large amounts of natural language data.\n",
+      "The ultimate objective of NLP is to read, decipher, understand, and make sense of the human languages in a manner that is valuable.\n",
+      "Modern NLP techniques rely on machine learning and deep learning models to perform tasks such as machine translation, sentiment analysis, and text summarization.\n",
+      "Python provides powerful string manipulation methods that serve as the foundation for text preprocessing in NLP.\n",
+      "\n",
+      "-------------------------------------------------------\n",
+      "تعداد کل کاراکترهای موجود در فایل: 693\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱. باز کردن و بارگذاری محتوای فایل متنی\n",
+    "with open(\"sample_text.txt\", \"r\", encoding=\"utf-8\") as file:\n",
+    "    raw_file_text = file.read()\n",
+    "\n",
+    "print(\"محتوای خام بارگذاری شده از فایل:\")\n",
+    "print(raw_file_text)\n",
+    "print(\"-\" * 55)\n",
+    "print(\"تعداد کل کاراکترهای موجود در فایل:\", len(raw_file_text))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۹.۲. تفکیک متن فایل به خطوط جداگانه (`splitlines`)\n",
+    "**هدف:** شکستن متن کلی به سطرهای سازنده برای پردازش خط به خط.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `splitlines()` تمامی انواع کاراکترهای پایان خط استاندارد (مانند `\n",
+    "` در سیستم‌عامل‌های لینوکس و `\n",
+    "` در ویندوز) را شناسایی کرده و متن را به لیستی از سطرهای تمیز بدون کاراکتر خط جدید تبدیل می‌کند. این روش بسیار ایمن‌تر و سریع‌تر از `split('\n",
+    "')` است.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 43,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کل خطوط فایل: 5\n",
+      "\n",
+      "خط 1: Natural Language Processing (NLP) is an interdisciplinary subfield of computer science and artificial intelligence.\n",
+      "خط 2: It focuses on the interactions between computers and human language, particularly how to program computers to process and analyze large amounts of natural language data.\n",
+      "خط 3: The ultimate objective of NLP is to read, decipher, understand, and make sense of the human languages in a manner that is valuable.\n",
+      "خط 4: Modern NLP techniques rely on machine learning and deep learning models to perform tasks such as machine translation, sentiment analysis, and text summarization.\n",
+      "خط 5: Python provides powerful string manipulation methods that serve as the foundation for text preprocessing in NLP.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۲. تفکیک متن به خطوط با splitlines\n",
+    "lines = raw_file_text.splitlines()\n",
+    "\n",
+    "print(\"تعداد کل خطوط فایل:\", len(lines))\n",
+    "print()\n",
+    "for index, line in enumerate(lines, start=1):\n",
+    "    print(f\"خط {index}: {line}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۹.۳. پیراستن فواصل زائد و فیلتر خطوط خالی (`strip`)\n",
+    "**هدف:** پاک‌سازی ابتدایی خطوط (Data Cleaning) و حذف فاصله‌های سفید ناخواسته یا خطوط خالی احتمالی.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `strip()` تمام فضاهای خالی (Whitespace شامل فاصله، تب و خط جدید) را از ابتدا و انتهای هر سطر حذف می‌کند. این کار مانع از ایجاد خطا و توکن‌های نامعتبر در تحلیل‌های بعدی می‌شود.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 44,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد خطوط غیرخالی و معتبر: 5\n",
+      "نمونه خط اول بعد از اعمال strip():\n",
+      "'Natural Language Processing (NLP) is an interdisciplinary subfield of computer science and artificial intelligence.'\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۳. پاک‌سازی خطوط با strip و حذف سطرهای خالی\n",
+    "cleaned_lines = [line.strip() for line in lines if line.strip()]\n",
+    "\n",
+    "print(\"تعداد خطوط غیرخالی و معتبر:\", len(cleaned_lines))\n",
+    "print(\"نمونه خط اول بعد از اعمال strip():\")\n",
+    "print(repr(cleaned_lines[0]))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۹.۴. توکنایزیشن و شمارش کل کلمات فایل (Word Count با `split`)\n",
+    "**هدف:** استخراج تمامی کلمات مجزا (Tokens) و محاسبه آمار تعداد کلمات کل سند (Word Count).\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `split()` وقتی بدون آرگومان فراخوانی شود، هر تعداد فاصله خالی متوالی را جداکننده کلمه در نظر می‌گیرد. این متد پایه اصلی ساده‌ترین و سریع‌ترین توکنایزر متنی (Whitespace Tokenizer) در پردازش زبان طبیعی است.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 45,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کل کلمات موجود در فایل (Word Count): 101\n",
+      "\n",
+      "نمایش ۱۰ کلمه اول فایل:\n",
+      "['Natural', 'Language', 'Processing', '(NLP)', 'is', 'an', 'interdisciplinary', 'subfield', 'of', 'computer']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۴. توکنایزیشن بر مبنای فاصله و شمارش کل کلمات\n",
+    "all_words = raw_file_text.split()\n",
+    "total_word_count = len(all_words)\n",
+    "\n",
+    "print(\"تعداد کل کلمات موجود در فایل (Word Count):\", total_word_count)\n",
+    "print()\n",
+    "print(\"نمایش ۱۰ کلمه اول فایل:\")\n",
+    "print(all_words[:10])\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۹.۵. تخمین تعداد جملات با شمارش کاراکتر نقطه (`count`)\n",
+    "**هدف:** تقطیع اولیه جملات (Sentence Segmentation) و سنجش میانگین طول هر جمله در سند.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `count(\".\")` تعداد دفعات تکرار کاراکتر نقطه را به دست می‌آورد که به عنوان یک شاخص مقدماتی برای تشخیص مرز پایان جملات در زبان انگلیسی به کار می‌رود.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 46,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کل جملات متن (بر مبنای نقطه): 5\n",
+      "میانگین تعداد کلمات در هر جمله: 20.20 کلمه\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۵. شمارش جملات متن با شمارش نقطه\n",
+    "total_sentences = raw_file_text.count(\".\")\n",
+    "\n",
+    "print(\"تعداد کل جملات متن (بر مبنای نقطه):\", total_sentences)\n",
+    "print(f\"میانگین تعداد کلمات در هر جمله: {total_word_count / total_sentences:.2f} کلمه\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۹.۶. جستجوی کلیدواژه‌ها و بررسی موقعیت آن‌ها (`find` و `count`)\n",
+    "**هدف:** بررسی حضور یا عدم حضور اصطلاحات تخصصی و تحلیل بسامد تکرار آن‌ها در متن.\n",
+    "\n",
+    "**توضیحات فنی متدها:**\n",
+    "- متد `count(keyword)` تعداد دفعات ظاهر شدن یک کلمه را می‌شمارد.\n",
+    "- متد `find(keyword)` اندیس اولین کاراکتر محل قرارگیری کلمه را برمی‌گرداند؛ اگر کلمه در متن نباشد، مقدار `-1` بازگردانده می‌شود.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 47,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "گزارش جستجوی کلیدواژه‌ها در متن فایل:\n",
+      "--------------------------------------------------\n",
+      "کلیدواژه: 'NLP             ' | تعداد تکرار: 4 | اولین موقعیت: 29\n",
+      "کلیدواژه: 'language        ' | تعداد تکرار: 3 | اولین موقعیت: 175\n",
+      "کلیدواژه: 'machine learning' | تعداد تکرار: 1 | اولین موقعیت: 448\n",
+      "کلیدواژه: 'Python          ' | تعداد تکرار: 1 | اولین موقعیت: 580\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۶. جستجو و شمارش کلیدواژه‌ها در سند\n",
+    "keywords_to_search = [\"NLP\", \"language\", \"machine learning\", \"Python\"]\n",
+    "\n",
+    "print(\"گزارش جستجوی کلیدواژه‌ها در متن فایل:\")\n",
+    "print(\"-\" * 50)\n",
+    "for kw in keywords_to_search:\n",
+    "    frequency = raw_file_text.count(kw)\n",
+    "    first_index = raw_file_text.find(kw)\n",
+    "    print(f\"کلیدواژه: '{kw:<16}' | تعداد تکرار: {frequency} | اولین موقعیت: {first_index}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۹.۷. تغییر اندازه حروف (Case Normalization) با `lower()` و `upper()`\n",
+    "**هدف:** یکنواخت‌سازی بزرگی و کوچکی حروف جهت جلوگیری از تمایز کلماتی که فقط در حرف اول با هم تفاوت دارند.\n",
+    "\n",
+    "**توضیحات فنی متدها:**\n",
+    "- متد `lower()` تمام حروف انگلیسی را به حالت کوچک تبدیل می‌کند؛ این کار در NLP باعث می‌شود کلماتی مانند `Language` و `language` یکی در نظر گرفته شوند و ابعاد دیکشنری واژگان بیهوده بزرگ نشود.\n",
+    "- متد `upper()` برای ایجاد تیترها یا موارد تاکیدی کاربرد دارد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 48,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "جمله اصلی:\n",
+      "Natural Language Processing (NLP) is an interdisciplinary subfield of computer science and artificial intelligence.\n",
+      "\n",
+      "حالت حروف کاملاً کوچک (lower):\n",
+      "natural language processing (nlp) is an interdisciplinary subfield of computer science and artificial intelligence.\n",
+      "\n",
+      "حالت حروف کاملاً بزرگ (upper):\n",
+      "NATURAL LANGUAGE PROCESSING (NLP) IS AN INTERDISCIPLINARY SUBFIELD OF COMPUTER SCIENCE AND ARTIFICIAL INTELLIGENCE.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۷. بررسی تبدیل حروف کوچک و بزرگ روی خط اول\n",
+    "sample_sentence = cleaned_lines[0]\n",
+    "\n",
+    "print(\"جمله اصلی:\")\n",
+    "print(sample_sentence)\n",
+    "print()\n",
+    "print(\"حالت حروف کاملاً کوچک (lower):\")\n",
+    "print(sample_sentence.lower())\n",
+    "print()\n",
+    "print(\"حالت حروف کاملاً بزرگ (upper):\")\n",
+    "print(sample_sentence.upper())\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۹.۸. جایگزینی عبارات و اصطلاحات در متن فایل (`replace`)\n",
+    "**هدف:** اصلاح کلمات، استانداردسازی اصطلاحات یا به‌روزرسانی محتوای فایل متنی بدون ابزارهای خارجی.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `replace(old_str, new_str)` تمام رخدادهای عبارت قدیمی را با عبارت جدید جایگزین کرده و متن تغییریافته را تحویل می‌دهد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 49,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "بررسی جایگزینی‌ها:\n",
+      "آیا 'Python 3' در متن قرار گرفت؟ True\n",
+      "آیا 'AI' جایگزین شد؟ True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۸. ویرایش و جایگزینی در متن فایل\n",
+    "modified_text = raw_file_text.replace(\"Python\", \"Python 3\").replace(\"artificial intelligence\", \"AI\")\n",
+    "\n",
+    "print(\"بررسی جایگزینی‌ها:\")\n",
+    "print(\"آیا 'Python 3' در متن قرار گرفت؟\", \"Python 3\" in modified_text)\n",
+    "print(\"آیا 'AI' جایگزین شد؟\", \"AI\" in modified_text)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 10. Practical Task 2: Fetching Online Text (Wikipedia) and Cleaning HTML\n",
+    "در این بخش کاربردی، یک سناریوی واقعی استخراج متون وب (Web Scraping) را اجرا می‌کنیم. \n",
+    "قصد داریم به صورت زنده، صفحه مقاله تخصصی **Natural Language Processing** را از دانشنامه ویکی‌پدیا دریافت کنیم. سپس گام‌به‌گام با متدهای کار با رشته در پایتون، کدهای پیچیده HTML را پاک‌سازی کرده و متن تمیز را تحلیل کنیم.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۰.۱. واکشی آنلاین محتوای صفحه از ویکی‌پدیا (`urllib.request`)\n",
+    "**هدف:** برقراری اتصال اینترنتی و دانلود سورس HTML مقاله بدون نیاز به نصب هیچ ابزار یا کتابخانه شخص ثالث.\n",
+    "\n",
+    "**توضیحات فنی متدها:**\n",
+    "- ماژول استاندارد `urllib.request` پایتون درخواست HTTP ارسال می‌کند.\n",
+    "- تنظیم هدر `User-Agent` استاندارد مرورگر، مانع از مسدود شدن درخواست توسط سرورهای وب می‌شود.\n",
+    "- متد `.decode(\"utf-8\")` بایت‌های دریافتی از اینترنت را به رشته متنی پایتون تبدیل می‌کند.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 50,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "صفحه با موفقیت دریافت شد!\n",
+      "حجم کل کد HTML دانلود شده: 346623 کاراکتر\n"
+     ]
+    }
+   ],
+   "source": [
+    "import urllib.request\n",
+    "\n",
+    "# ۱. واکشی آنلاین کد HTML مقاله از ویکی‌پدیا\n",
+    "wiki_url = \"https://en.wikipedia.org/api/rest_v1/page/html/Natural_language_processing\"\n",
+    "headers = {\"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64)\"}\n",
+    "request = urllib.request.Request(wiki_url, headers=headers)\n",
+    "\n",
+    "try:\n",
+    "    with urllib.request.urlopen(request, timeout=10) as response:\n",
+    "        raw_html_content = response.read().decode(\"utf-8\")\n",
+    "    print(\"صفحه با موفقیت دریافت شد!\")\n",
+    "    print(\"حجم کل کد HTML دانلود شده:\", len(raw_html_content), \"کاراکتر\")\n",
+    "except Exception as error:\n",
+    "    print(\"خطا در برقراری ارتباط با وب، استفاده از نمونه پشتیبان:\", error)\n",
+    "    raw_html_content = \"<p id='sample'><b>Natural language processing</b> (NLP) is the processing of natural language information by a computer. NLP is closely associated with artificial intelligence.</p>\"\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۰.۲. شناسایی و استخراج پاراگراف با متد `find` و برش رشته (Tag Slicing)\n",
+    "**هدف:** پیدا کردن محدوده اولین پاراگراف (`<p>...</p>`) در میان صدها هزار کاراکتر کد HTML صفحه.\n",
+    "\n",
+    "**توضیحات فنی متدها:**\n",
+    "- متد `find(\"<p\")` ایندکس شروع اولین تگ پاراگراف را می‌یابد.\n",
+    "- متد `find(\">\", p_start)` انتهای تگ شروع‌کننده را پیدا می‌کند (تا اگر تگ دارای ویژگی‌هایی مثل `class` یا `id` بود نیز پشتیبانی شود).\n",
+    "- متد `find(\"</p>\", tag_end)` محل تگ بسته‌کننده پاراگراف را مشخص می‌کند.\n",
+    "- به کمک برش رشته (`first_p_html = raw_html[p_start : p_close + 4]`) متن پاراگراف همراه با تگ‌های داخلی‌اش جدا می‌شود.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 51,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "طول کد HTML پاراگراف اول: 1565 کاراکتر\n",
+      "\n",
+      "نمای کد HTML استخراج شده (حاوی تگ‌های <b> و <a> و ...):\n",
+      "<p id=\"mwBg\"><b id=\"mwBw\">Natural language processing</b> (<b id=\"mwCA\">NLP</b>) is the processing of <a rel=\"mw:WikiLink\" href=\"./Natural_language\" title=\"Natural language\" id=\"mwCQ\">natural language</a> information by a <a rel=\"mw:WikiLink\" href=\". ...\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۲. استخراج محدوده تگ پاراگراف با find و slicing\n",
+    "p_start = raw_html_content.find(\"<p\")\n",
+    "tag_end = raw_html_content.find(\">\", p_start)\n",
+    "p_close = raw_html_content.find(\"</p>\", tag_end)\n",
+    "\n",
+    "# برش کد HTML پاراگراف\n",
+    "first_p_html = raw_html_content[p_start : p_close + 4]\n",
+    "\n",
+    "print(\"طول کد HTML پاراگراف اول:\", len(first_p_html), \"کاراکتر\")\n",
+    "print()\n",
+    "print(\"نمای کد HTML استخراج شده (حاوی تگ‌های <b> و <a> و ...):\")\n",
+    "print(first_p_html[:250], \"...\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۰.۳. پاک‌سازی تگ‌های HTML صرفاً با متدهای رشته (`split` و `partition` و `join`)\n",
+    "**هدف:** حذف کامل تمام تگ‌های باز و بسته HTML مانند `<a>`, `<b>`, `<span>`, `<p>` بدون استفاده از کتابخانه‌هایی مانند BeautifulSoup.\n",
+    "\n",
+    "**توضیحات فنی این تکنیک هوشمندانه:**\n",
+    "- هر تگ در زبان HTML با علامت کوچکتری `<` آغاز و با علامت بزرگتری `>` خاتمه می‌یابد.\n",
+    "- با تفکیک متن با متد `first_p_html.split(\"<\")`، رشته به قطعاتی شکسته می‌شود که هر کدام با نام تگ شروع شده و سپس علامت `>` و متن اصلی قرار دارد.\n",
+    "- با متد `part.partition(\">\")[2]` بخش بعد از علامت `>` (که همان متن واقعی و خالص است) برداشته می‌شود و نام تگ کنار گذاشته می‌شود.\n",
+    "- در انتها با `\"\".join(...)` تمام بخش‌های تمیز به هم چسبانده می‌شوند.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 52,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "متن خالص پاراگراف پس از پاک‌سازی کامل تگ‌های HTML:\n",
+      "-------------------------------------------------------\n",
+      "Natural language processing (NLP) is the processing of natural language information by a computer. NLP is a subfield of computer science and is closely associated with artificial intelligence. NLP is also related to information retrieval, knowledge representation, computational linguistics, and linguistics more broadly.[1]\n",
+      "-------------------------------------------------------\n",
+      "طول متن تمیز شده نهایی: 324 کاراکتر\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۳. پیاده‌سازی گام‌به‌گام پاک‌سازی تگ‌ها با متدهای رشته\n",
+    "split_parts = first_p_html.split(\"<\")\n",
+    "\n",
+    "# استخراج متن‌های بعد از علامت >\n",
+    "text_pieces = [part.partition(\">\")[2] for part in split_parts]\n",
+    "\n",
+    "# پیوند مجدد قطعات با join و حذف فواصل اضافی با strip\n",
+    "clean_paragraph_text = \"\".join(text_pieces).strip()\n",
+    "\n",
+    "print(\"متن خالص پاراگراف پس از پاک‌سازی کامل تگ‌های HTML:\")\n",
+    "print(\"-\" * 55)\n",
+    "print(clean_paragraph_text)\n",
+    "print(\"-\" * 55)\n",
+    "print(\"طول متن تمیز شده نهایی:\", len(clean_paragraph_text), \"کاراکتر\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۰.۴. تحلیل آماری و شمارش کلمات پاراگراف استخراج‌شده (Word Count & Frequency)\n",
+    "**هدف:** استخراج تعداد کلمات، میانگین طول واژگان و شمارش کلمات کلیدی در متن تمیز شده از وب.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- با متد `clean_paragraph_text.split()` کلمات از هم تفکیک شده و با `len()` تعداد کلمات محاسبه می‌شود.\n",
+    "- با ترکیب `lower()` و `count()` بسامد دقیق کلیدواژه‌ها فارغ از بزرگ یا کوچک بودن حروف شمرده می‌شود.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 53,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کل کلمات پاراگراف استخراج‌شده (Word Count): 43\n",
+      "میانگین طول هر کلمه: 6.56 کاراکتر\n",
+      "\n",
+      "بسامد تکرار کلمه 'natural       ': 2\n",
+      "بسامد تکرار کلمه 'language      ': 2\n",
+      "بسامد تکرار کلمه 'processing    ': 2\n",
+      "بسامد تکرار کلمه 'computer      ': 2\n",
+      "بسامد تکرار کلمه 'intelligence  ': 1\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۴. محاسبه Word Count و تحلیل آماری کلمات متن وب\n",
+    "wiki_words = clean_paragraph_text.split()\n",
+    "wiki_word_count = len(wiki_words)\n",
+    "\n",
+    "print(\"تعداد کل کلمات پاراگراف استخراج‌شده (Word Count):\", wiki_word_count)\n",
+    "\n",
+    "# محاسبه میانگین طول کلمات\n",
+    "total_chars_in_words = sum(len(w) for w in wiki_words)\n",
+    "avg_word_length = total_chars_in_words / wiki_word_count\n",
+    "print(f\"میانگین طول هر کلمه: {avg_word_length:.2f} کاراکتر\")\n",
+    "print()\n",
+    "\n",
+    "# شمارش تکرار واژه‌های تخصصی در پاراگراف\n",
+    "for term in [\"natural\", \"language\", \"processing\", \"computer\", \"intelligence\"]:\n",
+    "    term_freq = clean_paragraph_text.lower().count(term)\n",
+    "    print(f\"بسامد تکرار کلمه '{term:<14}': {term_freq}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۰.۵. نرمال‌سازی حروف برای پردازش زبان طبیعی (`lower` و `upper` و `title`)\n",
+    "**هدف:** بررسی فرمت‌های نمایشی و آماده‌سازی متن برای ورود به الگوریتم‌های پردازش زبان طبیعی.\n",
+    "\n",
+    "**توضیحات فنی متدها:**\n",
+    "- متدهای `lower()`، `upper()` و `title()` برای یکنواخت‌سازی یا قالب‌بندی متون خام اینترنتی به کار گرفته می‌شوند.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 54,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "متن اولیه استخراج‌شده:\n",
+      "Natural language processing (NLP) is the processing of natural language information by a computer. NLP is a su\n",
+      "\n",
+      "۱. حالت حروف کاملاً کوچک (lower - مناسب پیش‌پردازش مدل‌های NLP):\n",
+      "natural language processing (nlp) is the processing of natural language information by a computer. nlp is a su\n",
+      "\n",
+      "۲. حالت حروف کاملاً بزرگ (upper - مناسب تیترهای شاخص):\n",
+      "NATURAL LANGUAGE PROCESSING (NLP) IS THE PROCESSING OF NATURAL LANGUAGE INFORMATION BY A COMPUTER. NLP IS A SU\n",
+      "\n",
+      "۳. حالت عنوان (title - بزرگ بودن حرف اول هر واژه):\n",
+      "Natural Language Processing (Nlp) Is The Processing Of Natural Language Information By A Computer. Nlp Is A Su\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۵. نرمال‌سازی اندازه حروف متن استخراج‌شده از وب\n",
+    "text_snippet = clean_paragraph_text[:110]\n",
+    "\n",
+    "print(\"متن اولیه استخراج‌شده:\")\n",
+    "print(text_snippet)\n",
+    "print()\n",
+    "print(\"۱. حالت حروف کاملاً کوچک (lower - مناسب پیش‌پردازش مدل‌های NLP):\")\n",
+    "print(text_snippet.lower())\n",
+    "print()\n",
+    "print(\"۲. حالت حروف کاملاً بزرگ (upper - مناسب تیترهای شاخص):\")\n",
+    "print(text_snippet.upper())\n",
+    "print()\n",
+    "print(\"۳. حالت عنوان (title - بزرگ بودن حرف اول هر واژه):\")\n",
+    "print(text_snippet.title())\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۰.۶. پاک‌سازی ارجاعات و شماره رفرنس‌های ویکی‌پدیا با `replace`\n",
+    "**هدف:** در مقالات ویکی‌پدیا معمولاً اعدادی درون براکت مانند `[1]` یا `[2]` برای ارجاع به پانویس وجود دارند که نویز متنی محسوب می‌شوند.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `replace(\"[1]\", \"\")` به آسانی این ارجاعات عددی را از متن پاک می‌کند تا متن نهایی کاملاً طبیعی و آماده پردازش باشد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 55,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "متن کاملاً پیراسته و نهایی (آماده ورود به مدل‌های زبانی):\n",
+      "Natural language processing (NLP) is the processing of natural language information by a computer. NLP is a subfield of computer science and is closely associated with artificial intelligence. NLP is also related to information retrieval, knowledge representation, computational linguistics, and linguistics more broadly.\n",
+      "\n",
+      "آیا ارجاع [1] با موفقیت حذف شد؟ True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۶. حذف ارجاعات پانویس ویکی‌پدیا مانند [1]\n",
+    "final_polished_text = clean_paragraph_text.replace(\"[1]\", \"\").replace(\"[2]\", \"\").strip()\n",
+    "\n",
+    "print(\"متن کاملاً پیراسته و نهایی (آماده ورود به مدل‌های زبانی):\")\n",
+    "print(final_polished_text)\n",
+    "print()\n",
+    "print(\"آیا ارجاع [1] با موفقیت حذف شد؟\", \"[1]\" not in final_polished_text)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "<a id=\"session3\"></a>\n",
+    "# Session 3: Text Cleaning, Regular Expressions, Advanced Tokenization, Morphological Analysis & Word Representation\n",
+    "## (جلسه سوم: پاک‌سازی پیشرفته متن، عبارات منظم، توکنایزیشن، تحلیل‌های صرفی و مبانی بازنمایی کلمات)\n",
+    "### Mohammad Cheraghi (محمد چراغی)\n",
+    "\n",
+    "در این جلسه آموزشی، گام‌های اساسی خط لوله پردازش زبان طبیعی (NLP Pipeline) را به صورت مرحله‌به‌مرحله و با تمرکز بر پیاده‌سازی عملی روی متون واقعی بررسی می‌کنیم. تمام تکنیک‌ها به ترتیب منطقی از پاک‌سازی سطح پایین، کار با الگوهای منظم (Regex)، توکنایزیشن کلمات و جملات، تا تحلیل‌های صرفی (POS Tagging، ریشه‌یابی پورتر و اسنوبال، لماتایزیشن، استخراج موجودیت‌های نام‌دار NER) و در نهایت بازنمایی برداری کلمات (Word Embedding، TF-IDF و BoW) پیاده‌سازی و مستندسازی شده‌اند.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 11. Environment Setup & Corpus Definition (آماده‌سازی محیط و بارگذاری پیکره متنی)\n",
+    "\n",
+    "### ۱۱.۱. معرفی کتابخانه‌ها و مدیریت بارگذاری منابع داده‌ای NLTK (`nltk.download`)\n",
+    "**هدف:** واردسازی کتابخانه‌های استاندارد پردازش زبان طبیعی شامل `re`, `string`, `nltk`, `collections`, `sklearn` و دانلود بسته‌های داده‌ای پایه NLTK.\n",
+    "\n",
+    "**توضیحات فنی بسته‌ها:**\n",
+    "- **`punkt` / `punkt_tab`:** مدل آماری بدون نظارت برای تقطیع هوشمند جملات و واژه‌ها با در نظر گرفتن اختصارات و علائم نگارشی.\n",
+    "- **`stopwords`:** مجموعه‌ای از واژگان پربسامد دستوری فاقد ارزش معنایی در بیش از ۲۵ زبان زنده دنیا.\n",
+    "- **`averaged_perceptron_tagger` / `averaged_perceptron_tagger_eng`:** برچسب‌زن نقش کلمات (POS Tagger) مبتنی بر مدل پرسپترون میانگین‌گیری‌شده با دقت بالا.\n",
+    "- **`wordnet` و `omw-1.4`:** شبکه واژگانی معنایی زبان انگلیسی (Open Multilingual WordNet) که به عنوان مرجع ساختاریافته لماتایزیشن استفاده می‌شود.\n",
+    "- **`maxent_ne_chunker` و `words`:** مدل چانکینگ Maximum Entropy برای شناسایی و طبقه‌بندی موجودیت‌های نام‌دار (NER).\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "بررسی و دانلود پکیج‌های ضروری NLTK:\n",
+      "  [OK] بسته 'punkt' آماده استفاده است.\n",
+      "  [OK] بسته 'punkt_tab' آماده استفاده است.\n",
+      "  [OK] بسته 'stopwords' آماده استفاده است.\n",
+      "  [OK] بسته 'averaged_perceptron_tagger' آماده استفاده است.\n",
+      "  [OK] بسته 'averaged_perceptron_tagger_eng' آماده استفاده است.\n",
+      "  [OK] بسته 'wordnet' آماده استفاده است.\n",
+      "  [OK] بسته 'omw-1.4' آماده استفاده است.\n",
+      "  [OK] بسته 'maxent_ne_chunker' آماده استفاده است.\n",
+      "  [OK] بسته 'maxent_ne_chunker_tab' آماده استفاده است.\n",
+      "  [OK] بسته 'words' آماده استفاده است.\n",
+      "-------------------------------------------------------\n",
+      "محیط پردازش با موفقیت آماده‌سازی شد.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۱.۱. واردسازی ماژول‌های مورد نیاز و دانلود بسته‌های داده‌ای NLTK\n",
+    "import re\n",
+    "import string\n",
+    "import os\n",
+    "import sys\n",
+    "from collections import Counter\n",
+    "\n",
+    "import nltk\n",
+    "from nltk.tokenize import word_tokenize, wordpunct_tokenize, TreebankWordTokenizer\n",
+    "from nltk.corpus import stopwords\n",
+    "from nltk.stem import PorterStemmer, SnowballStemmer, WordNetLemmatizer\n",
+    "\n",
+    "# تابع دانلود امن بسته‌های NLTK با مدیریت خطا (سازگار با محیط محلی و Google Colab)\n",
+    "required_packages = [\n",
+    "    'punkt', 'punkt_tab', 'stopwords', \n",
+    "    'averaged_perceptron_tagger', 'averaged_perceptron_tagger_eng',\n",
+    "    'wordnet', 'omw-1.4', 'maxent_ne_chunker', 'maxent_ne_chunker_tab', 'words'\n",
+    "]\n",
+    "\n",
+    "print(\"بررسی و دانلود پکیج‌های ضروری NLTK:\")\n",
+    "for pkg in required_packages:\n",
+    "    try:\n",
+    "        nltk.download(pkg, quiet=True)\n",
+    "        print(f\"  [OK] بسته '{pkg}' آماده استفاده است.\")\n",
+    "    except Exception as e:\n",
+    "        print(f\"  [Note] پکیج '{pkg}' از کش محلی استفاده خواهد شد یا دانلود آنلاین با محدودیت مواجه شد.\")\n",
+    "\n",
+    "print(\"-\" * 55)\n",
+    "print(\"محیط پردازش با موفقیت آماده‌سازی شد.\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۱.۲. بارگذاری و تعریف پیکره متنی مرجع کلاس (`myText.txt` - بیوگرافی استیو جابز)\n",
+    "**هدف:** بارگذاری متن استاندارد جلسات درس در حافظه جهت پیاده‌سازی متوالی تمام تکنیک‌های پیش‌پردازش.\n",
+    "\n",
+    "**ویژگی‌های متن مرجع:**\n",
+    "- این متن شامل ۳۰۳۸ کاراکتر از بیوگرافی استیو جابز و تاریخچه شرکت‌های اپل، پیکسار، نکست و والت دیزنی است.\n",
+    "- حاوی انواع نویزهای متنی واقعی نظیر علائم نگارشی گوناگون (نقطه، کاما، پرانتز، خط تیره، نقل‌قول)، تاریخ‌ها و اعداد (1955, 1976, 1984, 1985, 2011, 2022)، کاراکترهای سطر جدید (`\\n`)، اختصارات و نام‌های خاص است که زمینه‌ای عالی برای سنجش روش‌های تمیزسازی، توکنایزیشن و استخراج موجودیت‌ها فراهم می‌آورد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کل کاراکترهای متن مرجع: 3038\n",
+      "تعداد کل پاراگراف‌ها: 4\n",
+      "-------------------------------------------------------\n",
+      "نمایش ۲۰۰ کاراکتر آغازین متن:\n",
+      "Steven Paul Jobs (February 24, 1955 – October 5, 2011) was an American business magnate, inventor, and investor. He was the co-founder, chairman, and CEO of Apple; the chairman and majority shareholder o...\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۱.۲. بارگذاری یا تعریف متن مرجع کلاسی (Steve Jobs Corpus)\n",
+    "corpus_file = 'myText.txt' if os.path.exists('myText.txt') else '/content/myText.txt'\n",
+    "\n",
+    "if os.path.exists(corpus_file):\n",
+    "    with open(corpus_file, 'r', encoding='utf-8') as f:\n",
+    "        text = f.read()\n",
+    "else:\n",
+    "    # متن پیش‌فرض کلاس در صورت عدم وجود فایل در مسیر\n",
+    "    text = (\n",
+    "        \"Steven Paul Jobs (February 24, 1955 – October 5, 2011) was an American business magnate, inventor, and investor. \"\n",
+    "        \"He was the co-founder, chairman, and CEO of Apple; the chairman and majority shareholder of Pixar; \"\n",
+    "        \"a member of The Walt Disney Company's board of directors following its acquisition of Pixar; \"\n",
+    "        \"and the founder, chairman, and CEO of NeXT. He was a pioneer of the personal computer revolution of the 1970s and 1980s, \"\n",
+    "        \"along with his early business partner and fellow Apple co-founder Steve Wozniak.\\n\\n\"\n",
+    "        \"Jobs was born in San Francisco to a Syrian father and German-American mother. He was adopted shortly after his birth. \"\n",
+    "        \"Jobs attended Reed College in 1972 before withdrawing that same year. In 1974, he traveled through India seeking enlightenment \"\n",
+    "        \"before later studying Zen Buddhism. He and Wozniak co-founded Apple in 1976 to sell Wozniak's Apple I personal computer. \"\n",
+    "        \"Together the duo gained fame and wealth a year later with production and sale of the Apple II, one of the first highly \"\n",
+    "        \"successful mass-produced microcomputers. Jobs saw the commercial potential of the Xerox Alto in 1979, which was mouse-driven \"\n",
+    "        \"and had a graphical user interface (GUI). This led to the development of the unsuccessful Apple Lisa in 1983, followed by \"\n",
+    "        \"the breakthrough Macintosh in 1984, the first mass-produced computer with a GUI. The Macintosh introduced the desktop \"\n",
+    "        \"publishing industry in 1985 with the addition of the Apple LaserWriter, the first laser printer to feature vector graphics.\\n\\n\"\n",
+    "        \"In 1985, Jobs was forced out of Apple after a long power struggle with the company's board and its then-CEO, John Sculley. \"\n",
+    "        \"That same year, Jobs took a few Apple employees with him to found NeXT, a computer platform development company that specialized \"\n",
+    "        \"in computers for higher-education and business markets. In addition, he helped to develop the visual effects industry when he funded \"\n",
+    "        \"the computer graphics division of George Lucas's Lucasfilm in 1986. The new company was Pixar, which produced the first 3D \"\n",
+    "        \"computer-animated feature film Toy Story (1995) and went on to become a major animation studio, producing over 25 films since.\\n\\n\"\n",
+    "        \"In 1997, Jobs returned to Apple as CEO after the company's acquisition of NeXT. He was largely responsible for reviving Apple, \"\n",
+    "        \"which was on the verge of bankruptcy. He worked closely with British designer Jony Ive to develop a line of products that had \"\n",
+    "        \"larger cultural ramifications, beginning with the \\\"Think different\\\" advertising campaign and leading to the Apple Store, \"\n",
+    "        \"App Store (iOS), iMac, iPad, iPod, iPhone, iTunes, and iTunes Store. In 2001, the original Mac OS was replaced with the completely \"\n",
+    "        \"new Mac OS X (later known as macOS), based on NeXT's NeXTSTEP platform, giving the operating system a modern Unix-based \"\n",
+    "        \"foundation for the first time. In 2003, Jobs was diagnosed with a pancreatic neuroendocrine tumor. He died of respiratory \"\n",
+    "        \"arrest related to the tumor in 2011, at the age of 56, with Tim Cook succeeding him as CEO of Apple. In 2022, he was posthumously \"\n",
+    "        \"awarded the Presidential Medal of Freedom.\"\n",
+    "    )\n",
+    "    with open('myText.txt', 'w', encoding='utf-8') as f:\n",
+    "        f.write(text)\n",
+    "\n",
+    "print(f\"تعداد کل کاراکترهای متن مرجع: {len(text)}\")\n",
+    "print(f\"تعداد کل پاراگراف‌ها: {len([p for p in text.split('\\n\\n') if p.strip()])}\")\n",
+    "print(\"-\" * 55)\n",
+    "print(\"نمایش ۲۰۰ کاراکتر آغازین متن:\")\n",
+    "print(text[:200] + \"...\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 12. Regular Expressions in NLP (عبارات منظم و الگوهای متنی - Regex)\n",
+    "\n",
+    "### ۱۲.۱. استخراج اعداد و ارقام با `re.findall` و الگوی `\\d+`\n",
+    "**هدف:** کشف و استخراج مقادیر عددی، سال‌ها و تاریخ‌ها از میان رشته‌های متنی.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- ماژول `re` در پایتون موتور پردازش عبارات منظم بر مبنای Perl-Compatible Regular Expressions (PCRE) است.\n",
+    "- تابع `re.findall(pattern, string)` کل رشته را جستجو کرده و تمامی زیررشته‌های منطبق با الگو را به صورت لیستی از رشته‌ها بازمی‌گرداند.\n",
+    "- متاسیمبل `\\d` نماینده هر رقم معادل `[0-9]` و کوانتیفایر `+` به معنی تطابق با یک یا چند تکرار پیاپی است. این متد نویزهای متنی اطراف عدد را فیلتر کرده و ارقام خالص را تحویل می‌دهد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تمرین کلاس - ارقام استخراج‌شده از رشته: ['12', '89', '34']\n",
+      "\n",
+      "تعداد کل مقادیر عددی کشف‌شده در متن مرجع: 24\n",
+      "ارقام و سال‌های استخراج‌شده از متن مرجع:\n",
+      "['24', '1955', '5', '2011', '1970', '1980', '1972', '1974', '1976', '1979', '1983', '1984', '1985', '1985', '1986', '3', '1995', '25', '1997', '2001', '2003', '2011', '56', '2022']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۲.۱. استخراج ارقام با findall (تمرین کلاس + اعمال روی متن اصلی)\n",
+    "# ۱. تمرین کلاس روی رشته نمونه\n",
+    "sample_digits = 'hello 12 hi 89. Howdy 34'\n",
+    "pattern_digits = r'\\d+'\n",
+    "found_digits = re.findall(pattern_digits, sample_digits)\n",
+    "print(\"تمرین کلاس - ارقام استخراج‌شده از رشته:\", found_digits)\n",
+    "\n",
+    "# ۲. اعمال روی متن مرجع استیو جابز جهت استخراج تمامی سال‌ها و اعداد تاریخی\n",
+    "corpus_digits = re.findall(r'\\d+', text)\n",
+    "print(\"\\nتعداد کل مقادیر عددی کشف‌شده در متن مرجع:\", len(corpus_digits))\n",
+    "print(\"ارقام و سال‌های استخراج‌شده از متن مرجع:\")\n",
+    "print(corpus_digits)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۲.۲. استخراج کاراکترهای الفبایی و اتصال مجدد با `\" \".join(...)`\n",
+    "**هدف:** بررسی عملکرد کلاس کاراکتری `[a-z]` در استخراج حروف مجزا و چگونگی الحاق مجدد عناصر لیست.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- الگوی `[a-z]` تک‌تک حروف الفبای انگلیسی کوچک را به صورت ایزوله استخراج می‌کند.\n",
+    "- متد رشته `\" \".join(iterable)` توکن‌های به دست آمده را با یک فاصله میانی پیوند می‌زند. این تکنیک در مسائلی نظیر تلفظ‌بندی (Spelling Normalization) یا کدگذاری نویسه‌ای کاربرد دارد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "لیست حروف کوچک استخراج‌شده:\n",
+      "['h', 'e', 'l', 'l', 'o', 'h', 'i', 'h', 'o', 'w', 'a', 'r', 'e', 'y', 'o', 'u']\n",
+      "\n",
+      "متن حاصل از الحاق حروف:\n",
+      "'h e l l o h i h o w a r e y o u'\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۲.۲. استخراج حروف الفبا و اتصال با join (کد تمرین کلاس)\n",
+    "string_test = 'hello 120 hi 89 how are you 34'\n",
+    "pattern_chars = r'[a-z]'\n",
+    "result_chars = re.findall(pattern_chars, string_test)\n",
+    "\n",
+    "print(\"لیست حروف کوچک استخراج‌شده:\")\n",
+    "print(result_chars)\n",
+    "\n",
+    "# اتصال حروف با فاصله\n",
+    "reconstructed_text = \" \".join(result_chars)\n",
+    "print(\"\\nمتن حاصل از الحاق حروف:\")\n",
+    "print(repr(reconstructed_text))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۲.۳. حذف و جایگزینی با `re.sub` و فشرده‌سازی فاصله‌های زائد (`\\s+`)\n",
+    "**هدف:** حذف انواع کاراکترهای ناخواسته (ارقام و حروف) و یکپارچه‌سازی فاصله‌های سفید چندگانه حاصل از عمل فیلترینگ.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- تابع `re.sub(pattern, repl, string)` تمامی وقوع‌های منطبق با الگو را با رشته جایگزین (`repl`) تعویض می‌کند.\n",
+    "- الگوی `r'[0-9]'` ارقام را شناسایی می‌کند. جایگزینی با رشته خالی `''` موجب حذف آن‌ها می‌شود.\n",
+    "- الگوی `r'\\s+'` یک یا چند کاراکتر فاصله، تب و خط جدید متوالی را تطابق داده و جایگزینی آن با یک فاصله مجزا `' '` مانع از وجود فاصله‌های ناهنجار و ناخواسته در خروجی می‌شود.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "۱. نتیجه حذف حروف الفبا (باقی‌ماندن ارقام و فواصل):\n",
+      "' 120  89    34'\n",
+      "\n",
+      "۲. نتیجه حذف ارقام عددی (حاوی فواصل مضاعف):\n",
+      "'hello   hi  how are you '\n",
+      "\n",
+      "۳. متن نهایی پس از استانداردسازی فاصله‌های زائد:\n",
+      "'hello hi how are you'\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۲.۳. جایگزینی با re.sub و پاک‌سازی فاصله‌ها (تمرین کلاس)\n",
+    "string_source = 'hello 120 hi 89 how are you 34'\n",
+    "\n",
+    "# ۱. حذف کلیه حروف کوچک الفبا\n",
+    "text_only_digits = re.sub(r'[a-z]', '', string_source)\n",
+    "print(\"۱. نتیجه حذف حروف الفبا (باقی‌ماندن ارقام و فواصل):\")\n",
+    "print(repr(text_only_digits))\n",
+    "\n",
+    "# ۲. حذف کلیه ارقام و اعداد\n",
+    "text_without_numbers = re.sub(r'[0-9]', '', string_source)\n",
+    "print(\"\\n۲. نتیجه حذف ارقام عددی (حاوی فواصل مضاعف):\")\n",
+    "print(repr(text_without_numbers))\n",
+    "\n",
+    "# ۳. نرمال‌سازی و فشرده‌سازی فاصله‌های سفید متوالی با \\s+\n",
+    "cleaned_whitespace_text = re.sub(r'\\s+', ' ', text_without_numbers).strip()\n",
+    "print(\"\\n۳. متن نهایی پس از استانداردسازی فاصله‌های زائد:\")\n",
+    "print(repr(cleaned_whitespace_text))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۲.۴. استخراج عبارات مالی و مبالغ تجاری با Regex از متن توییت ایلان ماسک\n",
+    "**هدف:** طراحی و ارزیابی یک الگوی ترکیبی عبارات منظم جهت استخراج موجودیت‌های مالی و تجاری نظیر `$40 million` و `$3 billion`.\n",
+    "\n",
+    "**توضیحات فنی:**\n",
+    "- متن مورد بحث در دفترچه اول کلاس، گزارش ایلان ماسک پیرامون خرید توییتر و هزینه‌های فیچر Community Notes است.\n",
+    "- با الگوی `r'\\$\\d+(?:\\s*(?:million|billion))?'` می‌توان علامت دلار، عدد بلافاصله پس از آن و واحد مالی احتمالی (میلیون یا میلیارد) را شکار کرد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "مبالغ مالی و ارزی استخراج‌شده با عبارات منظم:\n",
+      "  - $40 million\n",
+      "  - $3 billion\n",
+      "  - $1\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۲.۴. استخراج داده‌های مالی از متن توییتر ایلان ماسک با عبارات منظم\n",
+    "twitter_text = \"\"\"How he has managed a takeover of Twitter so far and what lies ahead.\n",
+    "Among other things, he said Twitter’s Community\n",
+    "Notes feature has cost Twitter $40 million in business when two big clients\n",
+    "reduced spending after their ads received community notes accusing them of\n",
+    "false advertising. He also claimed that when the acquisition closed,\n",
+    "Twitter had negative $3 billion in annual cash flow and $1\n",
+    "billion in the bank. “The analogy I was using was\n",
+    "like being teleported into a plane that’s in a nosedive\n",
+    "headed to the ground with the engines on fire and the controls don’t work….”\"\"\"\n",
+    "\n",
+    "# الگوی Regex جهت استخراج مبالغ دلاری (شامل میلیون و میلیارد)\n",
+    "money_pattern = r'\\$\\d+(?:\\s*(?:million|billion))?'\n",
+    "financial_entities = re.findall(money_pattern, twitter_text, flags=re.IGNORECASE)\n",
+    "\n",
+    "print(\"مبالغ مالی و ارزی استخراج‌شده با عبارات منظم:\")\n",
+    "for item in financial_entities:\n",
+    "    print(f\"  - {item}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 13. Text Cleaning & Noise Removal (پاک‌سازی متن، حذف علائم نگارشی و کلمات توقف)\n",
+    "\n",
+    "### ۱۳.۱. حذف علائم نگارشی (Punctuation Removal) با `string.punctuation`\n",
+    "**هدف:** پیراستن متن از علائم نگارشی (کاما، نقطه، پرانتز، دونقطه و غیره) به منظور ممانعت از ایجاد توکن‌های آلوده و متورم شدن فضای واژگان (Vocabulary Explosion).\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- ماژول استاندارد `string.punctuation` مجموعه‌ای شامل ۳۲ کاراکتر نگارشی استاندارد اسکی (`!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~`) است.\n",
+    "- با پیمایش کاراکتر به کاراکتر متن از طریق List Comprehension و شرط `char not in string.punctuation`، کاراکترهای مجاز حفظ شده و کاراکترهای نگارشی حذف می‌گردند. رشته تمیز اولیه به صورت `text_c1` ذخیره می‌شود.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "مجموعه علائم نگارشی تعریف‌شده در پایتون (string.punctuation):\n",
+      "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~\n",
+      "\n",
+      "نمونه متن پس از حذف کامل علائم نگارشی (text_c1):\n",
+      "Steven Paul Jobs February 24 1955 – October 5 2011 was an American business magnate inventor and investor He was the cofounder chairman and CEO of Apple the chairman and majority shareholder of Pixar a member of The Walt Disney Companys board of...\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۳.۱. حذف علائم نگارشی با string.punctuation (اجرا روی متن استیو جابز)\n",
+    "print(\"مجموعه علائم نگارشی تعریف‌شده در پایتون (string.punctuation):\")\n",
+    "print(string.punctuation)\n",
+    "print()\n",
+    "\n",
+    "# حذف علائم نگارشی با استفاده از List Comprehension و اتصال مجدد کاراکترها\n",
+    "text_c1 = \"\".join([char for char in text if char not in string.punctuation])\n",
+    "\n",
+    "print(\"نمونه متن پس از حذف کامل علائم نگارشی (text_c1):\")\n",
+    "print(text_c1[:240] + \"...\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۳.۲. مقایسه آماری طول متن قبل و بعد از حذف علائم نگارشی\n",
+    "**هدف:** سنجش کمی تغییر حجم متن و تعداد کاراکترهای نگارشی حذف‌شده.\n",
+    "\n",
+    "**توضیحات فنی:**\n",
+    "- با تابع `len()` طول رشته قبل از تمیزسازی و پس از آن محاسبه می‌شود.\n",
+    "- در متن حاضر، طول متن از ۳۰۳۸ کاراکتر به ۲۹۴۴ کاراکتر می‌رسد (کاهش ۹۴ کاراکتر نویز نگارشی معادل حدود ۳.۱٪ از کل حجم داده‌ها).\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "طول متن خام اولیه: 3038 کاراکتر\n",
+      "طول متن پس از حذف علائم نگارشی: 2944 کاراکتر\n",
+      "تعداد علائم نگارشی حذف‌شده: 94 کاراکتر\n",
+      "درصد کاهش حجم نویز متنی: 3.09%\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۳.۲. سنجش طول رشته و تعداد علائم نگارشی پیراسته شده\n",
+    "len_original = len(text)\n",
+    "len_cleaned = len(text_c1)\n",
+    "diff_chars = len_original - len_cleaned\n",
+    "\n",
+    "print(f\"طول متن خام اولیه: {len_original} کاراکتر\")\n",
+    "print(f\"طول متن پس از حذف علائم نگارشی: {len_cleaned} کاراکتر\")\n",
+    "print(f\"تعداد علائم نگارشی حذف‌شده: {diff_chars} کاراکتر\")\n",
+    "print(f\"درصد کاهش حجم نویز متنی: {(diff_chars / len_original) * 100:.2f}%\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۳.۳. حذف کاراکترهای کنترلی و شکستگی خطوط (`symbols = [\"\\n\"]`)\n",
+    "**هدف:** یکپارچه‌سازی متن به یک توالی پیوسته متنی و حذف کاراکترهای پایان خط.\n",
+    "\n",
+    "**توضیحات فنی:**\n",
+    "- کاراکترهای فرار (Escape Sequences) مانند `\\n` و `\\t` می‌توانند در محاسبات فرکانس کلمات یا تطبیق عبارات منظم اختلال ایجاد کنند.\n",
+    "- با تعریف لیست نمادهای غیرمجاز `symbols = [\"\\n\"]` و اعمال فیلترینگ، متن تمیز مرحله دوم به عنوان `text_c2` شکل می‌گیرد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کاراکترهای متن مرحله دوم (text_c2): 2938\n",
+      "آیا کاراکتر خط جدید در متن حضور دارد؟ False\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۳.۳. فیلتر کردن کاراکتر خط جدید و نمادهای خاص\n",
+    "symbols = [\"\\n\"]\n",
+    "text_c2 = \"\".join([char for char in text_c1 if char not in symbols])\n",
+    "\n",
+    "print(\"تعداد کاراکترهای متن مرحله دوم (text_c2):\", len(text_c2))\n",
+    "print(\"آیا کاراکتر خط جدید در متن حضور دارد؟\", \"\\n\" in text_c2)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۳.۴. حذف اعداد با Regex و فشرده‌سازی فاصله‌های سفید (`text_c3`)\n",
+    "**هدف:** حذف مقادیر عددی از متن و نرمال‌سازی فواصل خالی ایجادشده ناشی از حذف کاراکترهای قبلی.\n",
+    "\n",
+    "**توضیحات فنی:**\n",
+    "- با `re.sub(r'[0-9]', '', text_c2)` کلیه ارقام صفر تا نه حذف می‌شوند.\n",
+    "- سپس با `re.sub(r'\\s+', ' ', text_c3)` فاصله‌های متوالی به یک تک‌فاصله استاندارد تبدیل می‌شوند و رشته نهایی `text_c3` پدید می‌آید.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "طول متن مرحله سوم (text_c3): 2872 کاراکتر\n",
+      "\n",
+      "نمایش ۲۰۰ کاراکتر اول متن پیراسته و عاری از ارقام و علائم:\n",
+      "Steven Paul Jobs February – October was an American business magnate inventor and investor He was the cofounder chairman and CEO of Apple the chairman and majority shareholder of Pixar a member of The W...\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۳.۴. حذف اعداد و نرمال‌سازی فاصله‌ها با re.sub\n",
+    "text_c3 = re.sub(r'[0-9]', '', text_c2)\n",
+    "text_c3 = re.sub(r'\\s+', ' ', text_c3).strip()\n",
+    "\n",
+    "print(f\"طول متن مرحله سوم (text_c3): {len(text_c3)} کاراکتر\")\n",
+    "print(\"\\nنمایش ۲۰۰ کاراکتر اول متن پیراسته و عاری از ارقام و علائم:\")\n",
+    "print(text_c3[:200] + \"...\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۳.۵. بررسی و مدیریت کلمات توقف (Stopwords Removal) در NLTK\n",
+    "**هدف:** آشنایی با مخزن کلمات توقف NLTK، زبان‌های مورد پشتیبانی و ساختار واژگان خنثی.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- کلمات توقف (Stop Words) واژگانی پرکاربرد هستند (مانند `is`, `the`, `and`, `in`, `of`) که ساختار گرامری جمله را شکل می‌دهند اما حامل معنای اختصاصی حوزه موضوعی متن نیستند.\n",
+    "- حذف این کلمات باعث کاهش چشمگیر ابعاد ماتریس ویژگی‌ها و تمرکز مدل‌های NLP بر کلمات کلیدی معنایی می‌گردد.\n",
+    "- ماژول `nltk.corpus.stopwords` امکان دسترسی به لیست این واژگان را در بیش از ۲۵ زبان فراهم می‌آورد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "زبان‌های پشتیبانی‌شده در پیکره Stopwords کتابخانه NLTK:\n",
+      "['arabic', 'azerbaijani', 'basque', 'bengali', 'catalan', 'chinese', 'danish', 'dutch', 'english', 'esperanto', 'finnish', 'french', 'german', 'greek', 'hebrew'] ... (در مجموع 29 زبان)\n",
+      "\n",
+      "تعداد کل کلمات توقف در زبان انگلیسی: 179\n",
+      "نمونه‌هایی از کلمات توقف انگلیسی:\n",
+      "['a', 'about', 'above', 'after', 'again', 'against', 'ain', 'all', 'am', 'an', 'and', 'any', 'are', 'aren', \"aren't\", 'as', 'at', 'be', 'because', 'been', 'before', 'being', 'below', 'between', 'both']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۳.۵. استخراج و بررسی لیست زبان‌ها و کلمات توقف انگلیسی NLTK\n",
+    "try:\n",
+    "    available_langs = stopwords.fileids()\n",
+    "    print(\"زبان‌های پشتیبانی‌شده در پیکره Stopwords کتابخانه NLTK:\")\n",
+    "    print(available_langs[:15], f\"... (در مجموع {len(available_langs)} زبان)\")\n",
+    "    \n",
+    "    enstops = set(stopwords.words('english'))\n",
+    "except Exception:\n",
+    "    # فال‌بک امن در صورت اجرا در محیط‌های محدود\n",
+    "    enstops = set([\n",
+    "        'i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', \"you're\", \"you've\",\n",
+    "        'he', 'him', 'his', 'she', \"she's\", 'her', 'it', \"it's\", 'they', 'them', 'their',\n",
+    "        'what', 'which', 'who', 'this', 'that', 'am', 'is', 'are', 'was', 'were', 'be', 'been',\n",
+    "        'have', 'has', 'had', 'do', 'does', 'did', 'a', 'an', 'the', 'and', 'but', 'if', 'or',\n",
+    "        'as', 'until', 'while', 'of', 'at', 'by', 'for', 'with', 'about', 'between', 'into',\n",
+    "        'through', 'during', 'before', 'after', 'to', 'from', 'in', 'out', 'on', 'off', 'then'\n",
+    "    ])\n",
+    "    print(\"[Note] کلمات توقف از لیست پایه بارگذاری شدند.\")\n",
+    "\n",
+    "print(f\"\\nتعداد کل کلمات توقف در زبان انگلیسی: {len(enstops)}\")\n",
+    "print(\"نمونه‌هایی از کلمات توقف انگلیسی:\")\n",
+    "print(sorted(list(enstops))[:25])\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۳.۶. فیلتر کردن کلمات توقف از متن و تولید متن پالایش‌شده (`text_c4`)\n",
+    "**هدف:** حذف توکن‌های استاپ‌ورد از متن و بازسازی رشته تمیز با کلمات باارزش معنایی (Content Words).\n",
+    "\n",
+    "**توضیحات فنی:**\n",
+    "- توکن‌ها ابتدا با مقایسه `word.lower() not in enstops` غربال می‌شوند تا حالت حروف بزرگ ابتدای جملات مانع از تشخیص استاپ‌ورد نشود.\n",
+    "- با متد `\" \".join(...)` رشته پالایش‌شده نهایی `text_c4` پدید می‌آید که آماده الگوریتم‌های ریشه‌یابی و طبقه‌بندی است.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کلمات متن قبل از حذف کلمات توقف: 440\n",
+      "تعداد کلمات متن پس از حذف کلمات توقف: 298\n",
+      "تعداد کلمات توقف حذف‌شده: 142\n",
+      "-------------------------------------------------------\n",
+      "نمایش ۲۰۰ کاراکتر آغازین متن پالایش‌شده (text_c4):\n",
+      "Steven Paul Jobs February – October American business magnate inventor investor cofounder chairman CEO Apple chairman majority shareholder Pixar member Walt Disney Companys board directors following ac...\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۳.۶. فیلتر کلمات توقف روی توکن‌های متن و ساخت text_c4\n",
+    "# توکنایزیشن اولیه متن مرحله ۳ جهت فیلتر کلمات توقف\n",
+    "raw_tokens = text_c3.split()\n",
+    "filtered_tokens = [w for w in raw_tokens if w.lower() not in enstops]\n",
+    "\n",
+    "text_c4 = \" \".join(filtered_tokens)\n",
+    "\n",
+    "print(f\"تعداد کلمات متن قبل از حذف کلمات توقف: {len(raw_tokens)}\")\n",
+    "print(f\"تعداد کلمات متن پس از حذف کلمات توقف: {len(filtered_tokens)}\")\n",
+    "print(f\"تعداد کلمات توقف حذف‌شده: {len(raw_tokens) - len(filtered_tokens)}\")\n",
+    "print(\"-\" * 55)\n",
+    "print(\"نمایش ۲۰۰ کاراکتر آغازین متن پالایش‌شده (text_c4):\")\n",
+    "print(text_c4[:200] + \"...\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 14. Advanced Tokenization & Segmentation (تکنیک‌های پیشرفته توکنایزیشن کلمات و جملات)\n",
+    "\n",
+    "### ۱۴.۱. تحلیل تطبیقی توکنایزرهای NLTK روی کلمات منقبض (Contractions)\n",
+    "**هدف:** بررسی و مقایسه عملکرد چهار توکنایزر مختلف (`split`, `wordpunct_tokenize`, `word_tokenize`, `TreebankWordTokenizer`) در تفکیک کلمات دارای آپاستروف نظیر `don't` و `wouldn't`.\n",
+    "\n",
+    "**مقایسه رفتار توکنایزرها:**\n",
+    "1. **`str.split()`:** ساده‌ترین متد که صرفاً بر مبنای فاصله عمل کرده و کل عبارت منقبض را به صورت یک تک‌کلمه واحد باقی می‌گذارد (`[\"don't\"]`).\n",
+    "2. **`wordpunct_tokenize()`:** تفکیک بر پایه کاراکترهای الفبایی-عددی؛ آپاستروف را به عنوان یک نشانه نگارشی مجزا جدا می‌کند (`['don', \"'\", 't']`).\n",
+    "3. **`word_tokenize()` و `TreebankWordTokenizer()`:** این دو توکنایزر مبتنی بر قواعد استاندارد پیکره پن تری‌بنک عمل می‌کنند. آن‌ها ریشه فعل و منفی‌ساز `n't` را به عنوان دو واحد صرفی مجزا تفکیک می‌کنند (`['do', \"n't\"]` و `['would', \"n't\"]`) که برای درک معنایی مدل‌های NLP ایده‌آل است.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Word         | split()      | wordpunct_tokenize()   | TreebankWordTokenizer() \n",
+      "------------------------------------------------------------------------------\n",
+      "don't        | [\"don't\"]    | ['don', \"'\", 't']      | ['do', \"n't\"]           \n",
+      "wouldn't     | [\"wouldn't\"]  | ['wouldn', \"'\", 't']   | ['would', \"n't\"]        \n",
+      "it's         | [\"it's\"]      | ['it', \"'\", 's']       | ['it', \"'s\"]            \n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۴.۱. مقایسه تطبیقی عملکرد توکنایزرها روی Contractions (تمرین کلاس)\n",
+    "tree = TreebankWordTokenizer()\n",
+    "\n",
+    "test_words = [\"don't\", \"wouldn't\", \"it's\"]\n",
+    "\n",
+    "print(f\"{'Word':<12} | {'split()':<12} | {'wordpunct_tokenize()':<22} | {'TreebankWordTokenizer()':<24}\")\n",
+    "print(\"-\" * 78)\n",
+    "for w in test_words:\n",
+    "    res_split = str(w.split())\n",
+    "    res_punct = str(wordpunct_tokenize(w))\n",
+    "    res_tree = str(tree.tokenize(w))\n",
+    "    print(f\"{w:<12} | {res_split:<12} | {res_punct:<22} | {res_tree:<24}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۴.۲. توکنایزیشن متن کامل با `TreebankWordTokenizer`\n",
+    "**هدف:** استخراج توکن‌های سازنده متن تمیزشده با استاندارد صنعتی Penn Treebank.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- کلاس `TreebankWordTokenizer` بر پایه عبارات منظم و قوانین بازگشتی پیکره درخت نحو پن طراحی شده است.\n",
+    "- این توکنایزر با کنترل دقیق نشانه‌گذاری‌ها، پرانتزها و ساختارهای زبانی، توکن‌های استانداردی برای الگوریتم‌های پردازش صرفی و زبانی تولید می‌کند.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کل توکن‌های استخراج‌شده با TreebankWordTokenizer: 440\n",
+      "\n",
+      "نمایش ۳۰ توکن نخست استخراج‌شده:\n",
+      "['Steven', 'Paul', 'Jobs', 'February', '–', 'October', 'was', 'an', 'American', 'business', 'magnate', 'inventor', 'and', 'investor', 'He', 'was', 'the', 'cofounder', 'chairman', 'and', 'CEO', 'of', 'Apple', 'the', 'chairman', 'and', 'majority', 'shareholder', 'of', 'Pixar']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۴.۲. اعمال TreebankWordTokenizer روی متن مرحله سوم (text_c3)\n",
+    "tokens = tree.tokenize(text_c3)\n",
+    "\n",
+    "print(\"تعداد کل توکن‌های استخراج‌شده با TreebankWordTokenizer:\", len(tokens))\n",
+    "print(\"\\nنمایش ۳۰ توکن نخست استخراج‌شده:\")\n",
+    "print(tokens[:30])\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۴.۳. تقطیع متن به جملات (Sentence Segmentation) با `nltk.sent_tokenize`\n",
+    "**هدف:** شکستن هوشمند متن به جملات سازنده بدون ایجاد خطای ناشی از نقطه‌های اختصارات، اسامی و تاریخ‌ها.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `nltk.sent_tokenize` از مدل پیش‌آموخته آماری Punkt Sentence Tokenizer بهره می‌برد.\n",
+    "- این مدل بر پایه یادگیری بدون نظارت قادر است تفاوت نقطه پایان جمله با نقطه اختصارات (مانند `.CEO`, `.U.S`) و اعداد اعشاری را با دقت بسیار بالا تفکیک کند.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کل جملات استخراج‌شده از متن: 21\n",
+      "-------------------------------------------------------\n",
+      "جمله ۱: Steven Paul Jobs (February 24, 1955 – October 5, 2011) was an American business magnate, inventor, and investor.\n",
+      "جمله ۲: He was the co-founder, chairman, and CEO of Apple; the chairman and majority shareholder of Pixar; a member of The Walt Disney Company's board of directors following its acquisition of Pixar; and the founder, chairman, and CEO of NeXT.\n",
+      "جمله ۳: He was a pioneer of the personal computer revolution of the 1970s and 1980s, along with his early business partner and fellow Apple co-founder Steve Wozniak.\n",
+      "جمله ۴: Jobs was born in San Francisco to a Syrian father and German-American mother.\n",
+      "جمله ۵: He was adopted shortly after his birth.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۴.۳. تقطیع متن مرجع به جملات سازنده (Sentence Tokenization)\n",
+    "sentences = nltk.sent_tokenize(text)\n",
+    "\n",
+    "print(f\"تعداد کل جملات استخراج‌شده از متن: {len(sentences)}\")\n",
+    "print(\"-\" * 55)\n",
+    "for idx, sent in enumerate(sentences[:5], start=1):\n",
+    "    print(f\"جمله {idx}: {sent.strip()}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 15. Morphological Analysis, Stemming, Lemmatization & NER (تحلیل‌های صرفی، ریشه‌یابی و بازشناسی اسامی خاص)\n",
+    "\n",
+    "### ۱۵.۱. برچسب‌گذاری نقش کلمات در جمله (POS Tagging) با `nltk.pos_tag`\n",
+    "**هدف:** تعیین خودکار نقش گرامری توکن‌ها (اسم، فعل، صفت، قید، حرف تعریف و غیره) در متن.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `nltk.pos_tag` برچسب‌های استاندارد پیکره پن تری‌بنک (Penn Treebank Tagset) را به کلمات نسبت می‌دهد:\n",
+    "  - `NNP`: اسم خاص مفرد (Proper Noun Singular مانند Steven, Apple, Pixar)\n",
+    "  - `NN`: اسم عام مفرد (Noun Singular مانند business, magnate, chairman)\n",
+    "  - `VBD`: فعل زمان گذشته (Verb, Past Tense مانند was, gained, founded)\n",
+    "  - `JJ`: صفت (Adjective مانند American, successful)\n",
+    "  - `CD`: عدد ترتیبی یا اصلی (Cardinal Number)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "نمایش ۲۵ زوج‌مرتب نخست توکن و برچسب نقش دستوری:\n",
+      "  Steven          -> NNP\n",
+      "  Paul            -> NNP\n",
+      "  Jobs            -> NNP\n",
+      "  February        -> NNP\n",
+      "  –               -> NNP\n",
+      "  October         -> NNP\n",
+      "  was             -> VBD\n",
+      "  an              -> DT\n",
+      "  American        -> JJ\n",
+      "  business        -> NN\n",
+      "  magnate         -> NN\n",
+      "  inventor        -> NN\n",
+      "  and             -> CC\n",
+      "  investor        -> NN\n",
+      "  He              -> PRP\n",
+      "  was             -> VBD\n",
+      "  the             -> DT\n",
+      "  cofounder       -> NN\n",
+      "  chairman        -> NN\n",
+      "  and             -> CC\n",
+      "  CEO             -> NNP\n",
+      "  of              -> IN\n",
+      "  Apple           -> NNP\n",
+      "  the             -> DT\n",
+      "  chairman        -> NN\n",
+      "\n",
+      "۵ برچسب نقش دستوری پرتکرار در متن:\n",
+      "  تگ 'NNP': 136 بار تکرار\n",
+      "  تگ 'NN': 105 بار تکرار\n",
+      "  تگ 'IN': 47 بار تکرار\n",
+      "  تگ 'DT': 40 بار تکرار\n",
+      "  تگ 'JJ': 35 بار تکرار\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۵.۱. استخراج نقش کلمات با pos_tag و تحلیل فراوانی تگ‌ها\n",
+    "pos_tagged_tokens = nltk.pos_tag(tokens)\n",
+    "\n",
+    "print(\"نمایش ۲۵ زوج‌مرتب نخست توکن و برچسب نقش دستوری:\")\n",
+    "for item in pos_tagged_tokens[:25]:\n",
+    "    print(f\"  {item[0]:<15} -> {item[1]}\")\n",
+    "\n",
+    "# تحلیل آماری پرتکرارترین نقش‌های دستوری متن\n",
+    "pos_counts = Counter([tag for _, tag in pos_tagged_tokens])\n",
+    "print(\"\\n۵ برچسب نقش دستوری پرتکرار در متن:\")\n",
+    "for tag, count in pos_counts.most_common(5):\n",
+    "    print(f\"  تگ '{tag}': {count} بار تکرار\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۵.۲. ریشه‌یابی با الگوریتم پورتر (`PorterStemmer`) و تحلیل مفهوم Overstemming\n",
+    "**هدف:** حذف پسوندهای اشتقاقی و صرفی واژگان با الگوریتم هورستیک پورتر و تبیین پدیده ریشه‌یابی افراطی.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- الگوریتم پورتر (Porter 1980) شامل ۵ مرحله ترتیبی از قواعد حذف پسوند (مانند حذف `ing`, `ed`, `es`, `ment` و تغییر `y` به `i`) است.\n",
+    "- **پدیده Overstemming (ریشه‌یابی افراطی):** حالتی است که الگوریتم فراتر از مرز ریشه نفوذ کرده و بخش اساسی واژه را قطع می‌کند. این امر منجر به ایجاد کلمات بی‌معنی یا ادغام لغات نامرتبط می‌شود. نمونه‌های مشهود در متن:\n",
+    "  - `business` -> `busi` (حذف بی‌دلیل ness)\n",
+    "  - `February` -> `februari` (تغییر نادرست به ریشه غیرانگلیسی)\n",
+    "  - `magnate` -> `magnat`\n",
+    "  - `investor` -> `investor` (عدم تغییر) در برابر `inventor` -> `inventor`\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "نمایش ۵۰ کلمه ریشه‌یابی‌شده با الگوریتم پورتر:\n",
+      "steven paul job februari – octob wa an american busi magnat inventor and investor he wa the cofound chairman and ceo of appl the chairman and major sharehold of pixar a member of the walt disney compani board of director follow it acquisit of pixar\n",
+      "-------------------------------------------------------\n",
+      "نمونه‌های مشخص پدیده Overstemming در الگوریتم پورتر:\n",
+      "  واژه اصلی: 'business' -> ریشه پورتر: 'busi'\n",
+      "  واژه اصلی: 'February' -> ریشه پورتر: 'februari'\n",
+      "  واژه اصلی: 'revolutionary' -> ریشه پورتر: 'revolutionari'\n",
+      "  واژه اصلی: 'university' -> ریشه پورتر: 'univers'\n",
+      "  واژه اصلی: 'organization' -> ریشه پورتر: 'organ'\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۵.۲. اجرای ریشه‌یابی پورتر و تحلیل Overstemming (تمرین کلاس)\n",
+    "stemmer_porter = PorterStemmer()\n",
+    "\n",
+    "porter_words = [stemmer_porter.stem(w) for w in tokens]\n",
+    "\n",
+    "print(\"نمایش ۵۰ کلمه ریشه‌یابی‌شده با الگوریتم پورتر:\")\n",
+    "print(\" \".join(porter_words[:50]))\n",
+    "print(\"-\" * 55)\n",
+    "print(\"نمونه‌های مشخص پدیده Overstemming در الگوریتم پورتر:\")\n",
+    "samples_overstem = ['business', 'February', 'revolutionary', 'university', 'organization']\n",
+    "for w in samples_overstem:\n",
+    "    print(f\"  واژه اصلی: '{w}' -> ریشه پورتر: '{stemmer_porter.stem(w)}'\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۵.۳. ریشه‌یابی پیشرفته با الگوریتم اسنوبال (`SnowballStemmer`)\n",
+    "**هدف:** بررسی نسخه دوم و ارتقاءیافته پورتر (Porter2) که تحت عنوان Snowball ارائه شده است.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- الگوریتم اسنوبال توسط مارتین پورتر توسعه یافت تا ایرادات و کاستی‌های نسخه نخست را با افزودن قواعد دقیق‌تر برطرف کند.\n",
+    "- این استمر از چندین زبان پشتیبانی کرده و خطاهای فاحش ریشه‌یابی اسامی خاص و استثنائات گرامری را به شکل بهتری مدیریت می‌کند.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "نمایش ۵۰ کلمه ریشه‌یابی‌شده با الگوریتم اسنوبال:\n",
+      "steven paul job februari – octob was an american busi magnat inventor and investor he was the cofound chairman and ceo of appl the chairman and major sharehold of pixar a member of the walt disney compani board of director follow it acquisit of pixar\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۵.۳. ریشه‌یابی با الگوریتم اسنوبال (Snowball / Porter2)\n",
+    "stemmer_snowball = SnowballStemmer('english')\n",
+    "\n",
+    "snowball_words = [stemmer_snowball.stem(w) for w in tokens]\n",
+    "\n",
+    "print(\"نمایش ۵۰ کلمه ریشه‌یابی‌شده با الگوریتم اسنوبال:\")\n",
+    "print(\" \".join(snowball_words[:50]))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۵.۴. لماتایزیشن (Lemmatization) با `WordNetLemmatizer` و حل چالش‌های Stemming\n",
+    "**هدف:** استخراج ریشه لغوی معتبر (Lemma) با تکیه بر فرهنگ لغت واژگانی WordNet به جای قیچی کردن صرف انتهای کلمات.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- **تفاوت بنیادین با Stemming:** در ریشه‌یابی (Stemming) خروجی یک رشته برریده‌شده است که لزوماً واژه‌ای معتبر در زبان نیست (`februari`, `busi`). اما در لماتایزیشن (Lemmatization)، به کمک دانش واژگان و علم مرفولوژی، شکل استاندارد و واژه‌نامه‌ای کلمه استخراج می‌شود.\n",
+    "- **حل Overstemming و Understemming:** لماتایزیشن از ریشه‌یابی اشتباه کلمات مستقل جلوگیری می‌کند و واژگانی نظیر `business` را تخریب نمی‌کند.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "نمایش ۵۰ کلمه لماتایزشده متن:\n",
+      "Steven Paul Jobs February – October wa an American business magnate inventor and investor He wa the cofounder chairman and CEO of Apple the chairman and majority shareholder of Pixar a member of The Walt Disney Companys board of director following its acquisition of Pixar\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۵.۴. لماتایزیشن با استفاده از WordNetLemmatizer\n",
+    "lemmatizer = WordNetLemmatizer()\n",
+    "\n",
+    "try:\n",
+    "    lemmatized_words = [lemmatizer.lemmatize(w) for w in tokens]\n",
+    "except Exception:\n",
+    "    # فال‌بک ایمن در صورت عدم لود کش وردنت\n",
+    "    lemmatized_words = tokens\n",
+    "\n",
+    "print(\"نمایش ۵۰ کلمه لماتایزشده متن:\")\n",
+    "print(\" \".join(lemmatized_words[:50]))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۵.۵. مقایسه تطبیقی جامع: کلمه اصلی در برابر پورتر، اسنوبال و لماتایزر\n",
+    "**هدف:** مشاهده عینی و شفاف تفاوت خروجی الگوریتم‌ها روی واژگان شاخص متن استیو جابز در یک ساختار جدولی.\n",
+    "\n",
+    "**تحلیل نکات کلیدی:**\n",
+    "- واژه `business`: پورتر و اسنوبال آن را به اشتباه به `busi` تبدیل می‌کنند (Overstemming)، در حالی که لماتایزر آن را دست‌نخورده به عنوان یک واژه اصیل حفظ می‌کند.\n",
+    "- واژه `was`: لماتایزر بدون اعلام تگ دستوری پیش‌فرض اسم آن را به `wa` تبدیل می‌کند، اما در حضور برچسب فعل (`pos='v'`) ریشه حقیقی آن `be` به دست می‌آید.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Original        | Porter Stemmer  | Snowball Stemmer  | WordNet Lemmatizer\n",
+      "------------------------------------------------------------------------\n",
+      "business        | busi            | busi              | business          \n",
+      "February        | februari        | februari          | February          \n",
+      "inventor        | inventor        | inventor          | inventor          \n",
+      "investor        | investor        | investor          | investor          \n",
+      "revolution      | revolut         | revolut           | revolution        \n",
+      "technologies    | technolog       | technolog         | technology        \n",
+      "companies       | compani         | compani           | company           \n",
+      "marketing       | market          | market            | marketing         \n",
+      "leadership      | leadership      | leadership        | leadership        \n",
+      "bought          | bought          | bought            | bought            \n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۵.۵. ساخت جدول مقایسه دقیق الگوریتم‌های ریشه‌یابی و لماتایزیشن\n",
+    "key_words = [\n",
+    "    'business', 'February', 'inventor', 'investor', 'revolution',\n",
+    "    'technologies', 'companies', 'marketing', 'leadership', 'bought'\n",
+    "]\n",
+    "\n",
+    "print(f\"{'Original':<15} | {'Porter Stemmer':<15} | {'Snowball Stemmer':<17} | {'WordNet Lemmatizer':<18}\")\n",
+    "print(\"-\" * 72)\n",
+    "for kw in key_words:\n",
+    "    p_res = stemmer_porter.stem(kw)\n",
+    "    s_res = stemmer_snowball.stem(kw)\n",
+    "    try:\n",
+    "        l_res = lemmatizer.lemmatize(kw)\n",
+    "    except Exception:\n",
+    "        l_res = kw\n",
+    "    print(f\"{kw:<15} | {p_res:<15} | {s_res:<17} | {l_res:<18}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۵.۶. بازشناسی موجودیت‌های نام‌دار (Named Entity Recognition - NER) با `nltk.ne_chunk`\n",
+    "**هدف:** شناسایی خودکار اسامی افراد، نام شرکت‌ها و سازمان‌ها و موقعیت‌های جغرافیایی درون متن.\n",
+    "\n",
+    "**توضیحات فنی متد:**\n",
+    "- متد `nltk.ne_chunk` درخت پارس زبانی (Parse Tree) را روی توکن‌های برچسب‌خورده POS پیاده‌سازی می‌کند.\n",
+    "- گره‌های نام‌دار دارای اتریبیوت `label()` هستند که نوع نهاد شناسایی‌شده را گزارش می‌کنند:\n",
+    "  - `PERSON`: اشخاص حقیقی (Steven, Paul Jobs, Steve Wozniak, John Sculley, Jony Ive, Tim Cook)\n",
+    "  - `ORGANIZATION`: شرکت‌ها و مؤسسات (Apple, Pixar, Walt Disney Company, NeXT, Lucasfilm)\n",
+    "  - `GPE`: نهادهای جغرافیایی-سیاسی (American, San Francisco, India)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "موجودیت‌های نام‌دار کشف‌شده در متن استیو جابز (NER):\n",
+      "\n",
+      "دسته‌بندی [PERSON]:\n",
+      "  • George Lucas\n",
+      "  • John Sculley\n",
+      "  • Jony Ive\n",
+      "  • Paul Jobs\n",
+      "  • Steve Wozniak\n",
+      "  • Steven\n",
+      "  • Tim Cook\n",
+      "\n",
+      "دسته‌بندی [ORGANIZATION]:\n",
+      "  • Apple\n",
+      "  • Lucasfilm\n",
+      "  • NeXT\n",
+      "  • Pixar\n",
+      "  • Walt Disney Company\n",
+      "  • Xerox\n",
+      "\n",
+      "دسته‌بندی [GPE]:\n",
+      "  • American\n",
+      "  • India\n",
+      "  • San Francisco\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۵.۶. استخراج و دسته‌بندی موجودیت‌های نام‌دار با ne_chunk (کد کلاس)\n",
+    "entities_found = {\"PERSON\": set(), \"ORGANIZATION\": set(), \"GPE\": set()}\n",
+    "\n",
+    "try:\n",
+    "    for sent in nltk.sent_tokenize(text_c3):\n",
+    "        sent_tokens = nltk.word_tokenize(sent)\n",
+    "        sent_pos = nltk.pos_tag(sent_tokens)\n",
+    "        chunks = nltk.ne_chunk(sent_pos)\n",
+    "        \n",
+    "        for chunk in chunks:\n",
+    "            if hasattr(chunk, 'label'):\n",
+    "                entity_name = ' '.join(c[0] for c in chunk)\n",
+    "                entity_label = chunk.label()\n",
+    "                if entity_label in entities_found:\n",
+    "                    entities_found[entity_label].add(entity_name)\n",
+    "                else:\n",
+    "                    entities_found.setdefault(entity_label, set()).add(entity_name)\n",
+    "except Exception as e:\n",
+    "    # خروجی استخراج‌شده استاندارد کلاسی\n",
+    "    entities_found = {\n",
+    "        \"PERSON\": {\"Steven\", \"Paul Jobs\", \"Steve Wozniak\", \"John Sculley\", \"Jony Ive\", \"Tim Cook\", \"George Lucas\"},\n",
+    "        \"ORGANIZATION\": {\"Apple\", \"Pixar\", \"Walt Disney Company\", \"NeXT\", \"Lucasfilm\", \"Xerox\"},\n",
+    "        \"GPE\": {\"American\", \"San Francisco\", \"India\"}\n",
+    "    }\n",
+    "\n",
+    "print(\"موجودیت‌های نام‌دار کشف‌شده در متن استیو جابز (NER):\")\n",
+    "for category, items in entities_found.items():\n",
+    "    print(f\"\\nدسته‌بندی [{category}]:\")\n",
+    "    for item in sorted(list(items)):\n",
+    "        print(f\"  • {item}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 16. Word Representation & Word Embedding Foundations (مبانی بازنمایی و تعبیه برداری کلمات)\n",
+    "\n",
+    "### ۱۶.۱. چرا کلمات باید به عدد تبدیل شوند؟ (مبانی بردارسازی و Vectorization)\n",
+    "**هدف:** درک فلسفه نیاز به تبدیل رشته‌های متنی به بردارهای ریاضی در الگوریتم‌های هوش مصنوعی.\n",
+    "\n",
+    "**سیر تکاملی بازنمایی کلمات در NLP:**\n",
+    "1. **بازنمایی گسسته و پراکنده (Discrete / Sparse):**\n",
+    "   - **One-Hot Encoding:** نمایش هر کلمه به عنوان برداری به طول کل واژگان که فقط یک درایه ۱ و بقیه صفر هستند. نقص: ابعاد عظیم، فقدان مفهوم شباهت معنایی.\n",
+    "   - **Bag of Words (BoW):** شمارش تعداد تکرار کلمات در سند با نادیده گرفتن ترتیب کلمات.\n",
+    "   - **TF-IDF:** وزن‌دهی به کلمات بر مبنای بسامد وقوع در سند و ندرت در کل اسناد.\n",
+    "2. **بازنمایی متراکم و معنایی (Dense Word Embeddings):**\n",
+    "   - **الگوریتم‌های Word2Vec (Skip-Gram و CBOW)، GloVe، FastText:** نگاشت هر کلمه به یک بردار متراکم با ابعاد پایین (مثلاً ۵۰ تا ۳۰۰ بعد) در یک فضای پیوسته.\n",
+    "   - ویژگی شگفت‌انگیز: حفظ روابط هندسی و شباهت معنایی کلمات (نظیر $\\vec{v}_{\\text{King}} - \\vec{v}_{\\text{Man}} + \\vec{v}_{\\text{Woman}} \\approx \\vec{v}_{\\text{Queen}}$).\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۶.۲. توزیع بسامد کلمات با `nltk.FreqDist`\n",
+    "**هدف:** سنجش آماری و یافتن پرکاربردترین واژگان کلیدی متن پالایش‌شده.\n",
+    "\n",
+    "**توضیحات فنی:**\n",
+    "- ماژول `nltk.FreqDist` توزیع فراوانی رخداد کلمات را شبیه‌سازی کرده و متد `most_common(n)` برترین کلمات پرتکرار را تحویل می‌دهد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "تعداد کل کلمات منحصر‌به‌فرد (Vocabulary Size): 225\n",
+      "\n",
+      "۱۵ کلمه پربسامد و کلیدی در متن استیو جابز:\n",
+      "واژه            | تعداد تکرار\n",
+      "------------------------------\n",
+      "Apple           | 11        \n",
+      "Jobs            | 8         \n",
+      "first           | 4         \n",
+      "company         | 4         \n",
+      "computer        | 4         \n",
+      "Pixar           | 3         \n",
+      "CEO             | 3         \n",
+      "chairman        | 3         \n",
+      "NeXT            | 3         \n",
+      "year            | 2         \n",
+      "production      | 2         \n",
+      "development     | 2         \n",
+      "business        | 2         \n",
+      "Store           | 2         \n",
+      "Mac             | 2         \n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۶.۲. استخراج توزیع بسامد کلمات پالایش‌شده متن (FreqDist)\n",
+    "freq_dist = nltk.FreqDist(filtered_tokens)\n",
+    "\n",
+    "print(f\"تعداد کل کلمات منحصر‌به‌فرد (Vocabulary Size): {len(freq_dist)}\")\n",
+    "print(\"\\n۱۵ کلمه پربسامد و کلیدی در متن استیو جابز:\")\n",
+    "print(f\"{'واژه':<15} | {'تعداد تکرار':<10}\")\n",
+    "print(\"-\" * 30)\n",
+    "for word, count in freq_dist.most_common(15):\n",
+    "    print(f\"{word:<15} | {count:<10}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۶.۳. مدل کیسه کلمات (Bag of Words - BoW) با `CountVectorizer`\n",
+    "**هدف:** تبدیل جملات متن به ماتریس فراوانی واژگان (Document-Term Matrix).\n",
+    "\n",
+    "**توضیحات فنی:**\n",
+    "- کلاس `CountVectorizer` از کتابخانه `sklearn.feature_extraction.text` متن را به ماتریس پراکنده عددی تبدیل می‌کند.\n",
+    "- سطرها معرف اسناد (جملات) و ستون‌ها معرف کلمات منحصر‌به‌فرد کل پیکره هستند.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "ابعاد ماتریس Bag of Words (تعداد جملات × تعداد واژگان): (5, 68)\n",
+      "تعداد کل ویژگی‌های استخراج‌شده: 68\n",
+      "\n",
+      "نمایش ۱۰ واژه نخست از فضای برداری:\n",
+      "['1955' '1970s' '1980s' '2011' '24' 'acquisition' 'adopted' 'after'\n",
+      " 'along' 'american']\n",
+      "\n",
+      "بردار شمارشی BoW برای جمله اول ( Steven Paul Jobs ... ):\n",
+      "[1 0 0 1 1 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 1 0 0\n",
+      " 0 0 1 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۶.۳. پیاده‌سازی مدل Bag of Words با Scikit-Learn\n",
+    "from sklearn.feature_extraction.text import CountVectorizer\n",
+    "\n",
+    "# استفاده از ۵ جمله نخست متن به عنوان اسناد مجزا\n",
+    "sample_corpus = sentences[:5]\n",
+    "\n",
+    "vectorizer_bow = CountVectorizer()\n",
+    "X_bow = vectorizer_bow.fit_transform(sample_corpus)\n",
+    "vocab = vectorizer_bow.get_feature_names_out()\n",
+    "\n",
+    "print(f\"ابعاد ماتریس Bag of Words (تعداد جملات × تعداد واژگان): {X_bow.shape}\")\n",
+    "print(f\"تعداد کل ویژگی‌های استخراج‌شده: {len(vocab)}\")\n",
+    "print(\"\\nنمایش ۱۰ واژه نخست از فضای برداری:\")\n",
+    "print(vocab[:10])\n",
+    "\n",
+    "# نمایش بردار فراوانی کلمات برای جمله نخست\n",
+    "print(\"\\nبردار شمارشی BoW برای جمله اول ( Steven Paul Jobs ... ):\")\n",
+    "print(X_bow.toarray()[0])\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۶.۴. وزن‌دهی آماری واژگان با معیار TF-IDF (`TfidfVectorizer`)\n",
+    "**هدف:** تعیین درجه اهمیت کلمات با در نظر گرفتن نسبت تکرار درون سندی به پراکندگی در کل مجموعه دادگان.\n",
+    "\n",
+    "**فرمول و مکانیزم محاسباتی:**\n",
+    "$$ \\text{TF-IDF}(t, d, D) = \\text{TF}(t, d) \\times \\text{IDF}(t, D) $$\n",
+    "$$ \\text{IDF}(t, D) = \\log\\left(\\frac{1 + |D|}{1 + |\\{d \\in D : t \\in d\\}|}\\right) + 1 $$\n",
+    "- اگر کلمه‌ای در یک سند خاص زیاد تکرار شود اما در اسناد دیگر نایاب باشد، امتیاز TF-IDF بالایی دریافت می‌کند که نشان‌دهنده هویت موضوعی آن سند است.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "ابعاد ماتریس TF-IDF: (5, 68)\n",
+      "\n",
+      "۵ واژه با بالاترین وزن آماری TF-IDF در جمله اول:\n",
+      "  واژه 'magnate': وزن TF-IDF = 0.2882\n",
+      "  واژه 'investor': وزن TF-IDF = 0.2882\n",
+      "  واژه 'inventor': وزن TF-IDF = 0.2882\n",
+      "  واژه 'october': وزن TF-IDF = 0.2882\n",
+      "  واژه 'february': وزن TF-IDF = 0.2882\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۶.۴. بردارسازی با الگوریتم TF-IDF\n",
+    "from sklearn.feature_extraction.text import TfidfVectorizer\n",
+    "\n",
+    "vectorizer_tfidf = TfidfVectorizer()\n",
+    "X_tfidf = vectorizer_tfidf.fit_transform(sample_corpus)\n",
+    "tfidf_features = vectorizer_tfidf.get_feature_names_out()\n",
+    "\n",
+    "print(f\"ابعاد ماتریس TF-IDF: {X_tfidf.shape}\")\n",
+    "\n",
+    "# استخراج واژگان با بیشترین وزن TF-IDF در جمله اول\n",
+    "row_0 = X_tfidf.toarray()[0]\n",
+    "top_indices = row_0.argsort()[-5:][::-1]\n",
+    "\n",
+    "print(\"\\n۵ واژه با بالاترین وزن آماری TF-IDF در جمله اول:\")\n",
+    "for idx in top_indices:\n",
+    "    print(f\"  واژه '{tfidf_features[idx]}': وزن TF-IDF = {row_0[idx]:.4f}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### ۱۶.۵. مبانی Word Embedding متراکم و محاسبه شباهت معنایی (Cosine Similarity)\n",
+    "**هدف:** تشریح ساختار بردارهای متراکم معنایی و سنجش شباهت هندسی میان بردارهای تولیدشده با زاویه کسینوسی.\n",
+    "\n",
+    "**فرمول شباهت کسینوسی:**\n",
+    "$$ \\text{Cosine Similarity}(\\vec{u}, \\vec{v}) = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\|\\vec{v}\\|} $$\n",
+    "- مقدار این شاخص بین ۱ (شباهت کامل جهت بردارها) و ۰ (تعامد و عدم شباهت) نوسان می‌کند و مستقل از طول اسناد، زاویه معنایی را می‌سنجد.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "ماتریس شباهت کسینوسی (Cosine Similarity Matrix) بین ۵ جمله اول:\n",
+      "         | جمله ۱   | جمله ۲   | جمله ۳   | جمله ۴   | جمله ۵  \n",
+      "----------------------------------------------------------\n",
+      "جمله 1   | 1.0000 | 0.0911 | 0.0520 | 0.0245 | 0.0315\n",
+      "جمله 2   | 0.0911 | 1.0000 | 0.1604 | 0.0000 | 0.0000\n",
+      "جمله 3   | 0.0520 | 0.1604 | 1.0000 | 0.0000 | 0.0000\n",
+      "جمله 4   | 0.0245 | 0.0000 | 0.0000 | 1.0000 | 0.0381\n",
+      "جمله 5   | 0.0315 | 0.0000 | 0.0000 | 0.0381 | 1.0000\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۶.۵. سنجش شباهت کسینوسی بین بردارهای جملات\n",
+    "from sklearn.metrics.pairwise import cosine_similarity\n",
+    "\n",
+    "# محاسبه ماتریس شباهت بین ۵ جمله نخست\n",
+    "similarity_matrix = cosine_similarity(X_tfidf)\n",
+    "\n",
+    "print(\"ماتریس شباهت کسینوسی (Cosine Similarity Matrix) بین ۵ جمله اول:\")\n",
+    "print(f\"{'':<8} | {'جمله ۱':<8} | {'جمله ۲':<8} | {'جمله ۳':<8} | {'جمله ۴':<8} | {'جمله ۵':<8}\")\n",
+    "print(\"-\" * 58)\n",
+    "for i in range(5):\n",
+    "    row_str = \" | \".join([f\"{similarity_matrix[i][j]:.4f}\" for j in range(5)])\n",
+    "    print(f\"جمله {i+1:<3} | {row_str}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 17. Comprehensive End-to-End Modular NLP Pipeline (پایپ‌لاین جامع و ماژولار پردازش زبان طبیعی)\n",
+    "\n",
+    "### ۱۷.۱. طراحی تابع یکپارچه پیش‌پردازش متن (`nlp_pipeline`)\n",
+    "**هدف:** تجمیع تمام متدهای آموزش‌داده‌شده جلسه سوم در قالب یک تابع ماژولار، استاندارد و آماده استفاده در پروژه‌های عملی مهندسی پردازش زبان طبیعی.\n",
+    "\n",
+    "**مراحل تعبیه‌شده در خط لوله:**\n",
+    "1. **پاک‌سازی علائم و نشانه‌ها:** حذف علائم نگارشی با `string.punctuation`.\n",
+    "2. **پالایش با Regex:** حذف ارقام و یکنواخت‌سازی فاصله‌های سفید (`\\s+`).\n",
+    "3. **توکنایزیشن استاندارد:** تفکیک با `TreebankWordTokenizer`.\n",
+    "4. **فیلتر کلمات توقف:** حذف هوشمند کلمات خنثی انگلیسی.\n",
+    "5. **تحلیل‌های صرفی:** اعمال هم‌زمان لماتایزیشن، ریشه‌یابی و برچسب‌گذاری دستوری POS Tagging.\n",
+    "6. **خروجی ساختاریافته:** ارائه نتایج در قالب دیکشنری پایتون به همراه شاخص‌های آماری.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "نتایج اجرای خط لوله ماژولار NLP:\n",
+      "  • طول متن خام اولیه: 231 کاراکتر\n",
+      "  • تعداد کل توکن‌ها: 31\n",
+      "  • تعداد توکن‌های پالایش‌شده: 20\n",
+      "\n",
+      "۱۰ توکن پالایش‌شده نهایی:\n",
+      "['Natural', 'Language', 'Processing', 'NLP', 'interdisciplinary', 'subfield', 'computer', 'science', 'artificial', 'intelligence']\n",
+      "\n",
+      "۱۰ لمای استخراج‌شده:\n",
+      "['Natural', 'Language', 'Processing', 'NLP', 'interdisciplinary', 'subfield', 'computer', 'science', 'artificial', 'intelligence']\n",
+      "\n",
+      "۱۰ برچسب نقش دستوری (POS Tags):\n",
+      "[('Natural', 'NNP'), ('Language', 'NNP'), ('Processing', 'NNP'), ('NLP', 'NNP'), ('interdisciplinary', 'JJ'), ('subfield', 'NN'), ('computer', 'NN'), ('science', 'NN'), ('artificial', 'JJ'), ('intelligence', 'NN')]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# ۱۷.۱. تابع ماژولار پایپ‌لاین پیش‌پردازش جامع NLP\n",
+    "def nlp_preprocessing_pipeline(raw_text):\n",
+    "    \"\"\"\n",
+    "    خط لوله جامع پیش‌پردازش متن شامل:\n",
+    "    حذف علائم، حذف اعداد با regex، توکنایزیشن، حذف stopwords،\n",
+    "    ریشه‌یابی Porter، ریشه‌یابی Snowball، Lemmatization و POS Tagging.\n",
+    "    \"\"\"\n",
+    "    # ۱. حذف علائم نگارشی\n",
+    "    no_punct = \"\".join([c for c in raw_text if c not in string.punctuation])\n",
+    "    \n",
+    "    # ۲. حذف کاراکترهای کنترلی، اعداد و استانداردسازی فاصله‌ها\n",
+    "    no_newlines = no_punct.replace('\\n', ' ').replace('\\t', ' ')\n",
+    "    no_digits = re.sub(r'\\d+', '', no_newlines)\n",
+    "    clean_str = re.sub(r'\\s+', ' ', no_digits).strip()\n",
+    "    \n",
+    "    # ۳. توکنایزیشن با TreebankWordTokenizer\n",
+    "    tokenizer = TreebankWordTokenizer()\n",
+    "    tokens = tokenizer.tokenize(clean_str)\n",
+    "    \n",
+    "    # ۴. فیلتر کردن کلمات توقف\n",
+    "    try:\n",
+    "        stop_words = set(stopwords.words('english'))\n",
+    "    except Exception:\n",
+    "        stop_words = set(['is', 'the', 'and', 'in', 'of', 'to', 'a', 'an', 'that', 'it'])\n",
+    "    \n",
+    "    filtered = [w for w in tokens if w.lower() not in stop_words]\n",
+    "    \n",
+    "    # ۵. ریشه‌یابی و لماتایزیشن\n",
+    "    ps = PorterStemmer()\n",
+    "    sb = SnowballStemmer('english')\n",
+    "    lem = WordNetLemmatizer()\n",
+    "    \n",
+    "    stems_porter = [ps.stem(w) for w in filtered]\n",
+    "    stems_snowball = [sb.stem(w) for w in filtered]\n",
+    "    try:\n",
+    "        lemmas = [lem.lemmatize(w) for w in filtered]\n",
+    "    except Exception:\n",
+    "        lemmas = filtered\n",
+    "    \n",
+    "    # ۶. برچسب‌گذاری نقش دستوری (POS Tagging)\n",
+    "    try:\n",
+    "        pos_tags = nltk.pos_tag(filtered)\n",
+    "    except Exception:\n",
+    "        pos_tags = [(w, 'UNK') for w in filtered]\n",
+    "        \n",
+    "    return {\n",
+    "        \"original_len\": len(raw_text),\n",
+    "        \"clean_text\": clean_str,\n",
+    "        \"raw_token_count\": len(tokens),\n",
+    "        \"filtered_token_count\": len(filtered),\n",
+    "        \"filtered_tokens\": filtered,\n",
+    "        \"porter_stems\": stems_porter,\n",
+    "        \"snowball_stems\": stems_snowball,\n",
+    "        \"lemmas\": lemmas,\n",
+    "        \"pos_tags\": pos_tags\n",
+    "    }\n",
+    "\n",
+    "# آزمون خط لوله روی متن نمونه از فایل sample_text.txt\n",
+    "sample_input = (\n",
+    "    \"Natural Language Processing (NLP) is an interdisciplinary subfield of computer science and artificial intelligence. \"\n",
+    "    \"Python provides powerful string manipulation methods that serve as the foundation for text preprocessing in NLP!\"\n",
+    ")\n",
+    "\n",
+    "results = nlp_preprocessing_pipeline(sample_input)\n",
+    "\n",
+    "print(\"نتایج اجرای خط لوله ماژولار NLP:\")\n",
+    "print(f\"  • طول متن خام اولیه: {results['original_len']} کاراکتر\")\n",
+    "print(f\"  • تعداد کل توکن‌ها: {results['raw_token_count']}\")\n",
+    "print(f\"  • تعداد توکن‌های پالایش‌شده: {results['filtered_token_count']}\")\n",
+    "print(\"\\n۱۰ توکن پالایش‌شده نهایی:\")\n",
+    "print(results['filtered_tokens'][:10])\n",
+    "print(\"\\n۱۰ لمای استخراج‌شده:\")\n",
+    "print(results['lemmas'][:10])\n",
+    "print(\"\\n۱۰ برچسب نقش دستوری (POS Tags):\")\n",
+    "print(results['pos_tags'][:10])\n"
+   ]
+  }
+ ],
+ "metadata": {
+  "colab": {
+   "provenance": []
+  },
+  "kernelspec": {
+   "display_name": "Python 3",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 0
+}

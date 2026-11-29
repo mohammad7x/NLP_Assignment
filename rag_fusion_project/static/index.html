@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Fusion Studio — NLP Final Project</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+          <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+          <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>RAG Fusion Studio</h1>
+        <p>Multi-Query · Vector Retrieval · Reciprocal Rank Fusion</p>
+      </div>
+    </div>
+    <div class="header-status">
+      <span class="status-pill" id="health-pill" data-state="pending">
+        <span class="dot" aria-hidden="true"></span><span id="health-label">Connecting…</span>
+      </span>
+      <span class="stat-chip mono" id="doc-count-chip">— docs</span>
+      <span class="stat-chip mono" id="k-chip">k=60</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===================== Sidebar ===================== -->
+    <aside class="sidebar">
+      <!-- Runtime / LLM mode -->
+      <section class="panel" aria-labelledby="config-title">
+        <h2 id="config-title" class="panel-title">Runtime &amp; LLM Mode</h2>
+        <div class="segmented" role="radiogroup" aria-label="Query generation mode">
+          <button type="button" class="seg-btn is-active" data-mode="builtin" role="radio" aria-checked="true">
+            <span class="seg-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            Offline
+          </button>
+          <button type="button" class="seg-btn" data-mode="ollama" role="radio" aria-checked="false">
+            <span class="seg-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+            </span>
+            Local LLM
+          </button>
+          <button type="button" class="seg-btn" data-mode="openai" role="radio" aria-checked="false">
+            <span class="seg-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            API Key
+          </button>
+        </div>
+
+        <div id="mode-fields" class="mode-fields">
+          <p class="hint" id="builtin-hint">Runs fully offline — no internet, API key, or external LLM required. Uses the built-in linguistic &amp; aspect expansion engine.</p>
+
+          <div class="field-group" id="ollama-fields" hidden>
+            <label class="field">
+              <span class="field-label">Host</span>
+              <select id="ollama-host">
+                <option value="http://localhost:11434">http://localhost:11434</option>
+                <option value="http://127.0.0.1:11434">http://127.0.0.1:11434</option>
+                <option value="__custom__">Custom URL…</option>
+              </select>
+              <input type="text" id="ollama-host-custom" placeholder="http://localhost:11434" spellcheck="false" hidden />
+            </label>
+            <label class="field">
+              <span class="field-label">Model</span>
+              <select id="ollama-model-select" disabled>
+                <option value="">Loading models…</option>
+              </select>
+              <input type="text" id="ollama-model-manual" placeholder="llama3.2" spellcheck="false" hidden />
+              <span class="hint" id="ollama-model-status">Loading available models…</span>
+            </label>
+            <p class="hint">Ollama must be running locally. Available models are fetched from its <code>/api/tags</code> endpoint; if unreachable, type a model name manually (the pipeline still falls back to offline generation).</p>
+          </div>
+
+          <div class="field-group" id="openai-fields" hidden>
+            <label class="field">
+              <span class="field-label">API key</span>
+              <input type="password" id="openai-key" placeholder="sk-…" autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="field-label">Model name</span>
+              <input type="text" id="openai-model" value="gpt-4o-mini" spellcheck="false" />
+            </label>
+            <p class="hint">Your key is sent only with the request and never logged or echoed back.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Knowledge base -->
+      <section class="panel" aria-labelledby="kb-title">
+        <h2 id="kb-title" class="panel-title">Knowledge Base</h2>
+        <div class="kb-actions">
+          <span class="stat-chip mono" id="kb-count">— documents</span>
+          <button type="button" class="btn btn-ghost" id="reset-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Reset samples
+          </button>
+        </div>
+
+        <div class="upload-section">
+          <input type="file" id="file-single" accept=".txt,.md,.json,.csv,.text" hidden />
+          <input type="file" id="file-batch" accept=".txt,.md,.json,.csv,.text" multiple hidden />
+          <div class="upload-actions">
+            <button type="button" class="btn btn-secondary" id="btn-browse-single">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>
+              Browse file
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-browse-batch">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6M9 14h6"/></svg>
+              Browse multiple
+            </button>
+          </div>
+          <p class="hint">Add documents from <code>.txt</code>, <code>.md</code>, <code>.json</code>, or <code>.csv</code> files — doc ID / title / text are derived automatically.</p>
+          <div id="staged-files" class="doc-list" hidden></div>
+          <button type="button" class="btn btn-primary btn-block" id="btn-import" disabled>Import documents</button>
+          <div id="import-feedback" class="import-feedback"></div>
+        </div>
+
+        <details class="manual-add">
+          <summary>Add a document manually</summary>
+          <form id="add-doc-form" class="add-doc-form" autocomplete="off">
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Doc ID</span>
+                <input type="text" id="doc-id" placeholder="doc_my_note" required spellcheck="false" />
+              </label>
+              <label class="field">
+                <span class="field-label">Title</span>
+                <input type="text" id="doc-title" placeholder="My notes" spellcheck="false" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Category</span>
+                <input type="text" id="doc-category" placeholder="e.g. Deep Learning" spellcheck="false" />
+              </label>
+              <label class="field">
+                <span class="field-label">Source (optional)</span>
+                <input type="text" id="doc-source" placeholder="e.g. Lecture notes" spellcheck="false" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">Content</span>
+              <textarea id="doc-text" rows="3" placeholder="Paste document content…" required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Add document
+            </button>
+          </form>
+        </details>
+
+        <div id="doc-list" class="doc-list" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <!-- ===================== Main column ===================== -->
+    <div class="main-col">
+      <section class="panel" aria-labelledby="query-title">
+        <h2 id="query-title" class="panel-title">Ask the Pipeline</h2>
+
+        <label class="field">
+          <span class="field-label">Question / query</span>
+          <textarea id="query-input" rows="2" placeholder="e.g. How does Reciprocal Rank Fusion improve retrieval in RAG-Fusion?"></textarea>
+        </label>
+
+        <div class="controls">
+          <label class="field field-inline">
+            <span class="field-label">Queries <span class="mono" id="num-queries-val">4</span></span>
+            <input type="range" id="num-queries" min="1" max="10" step="1" value="4" />
+          </label>
+          <label class="field field-inline field-narrow">
+            <span class="field-label">Top-K</span>
+            <input type="number" id="top-k" min="1" max="20" value="3" />
+          </label>
+        </div>
+
+        <div class="presets">
+          <span class="presets-label">Presets</span>
+          <button type="button" class="chip" data-preset="How does Reciprocal Rank Fusion improve retrieval in RAG-Fusion?">RRF vs naive RAG</button>
+          <button type="button" class="chip" data-preset="Compare word embeddings such as Word2Vec and GloVe with BERT representations">Word2Vec/GloVe vs BERT</button>
+          <button type="button" class="chip" data-preset="How does the Transformer self-attention mechanism work?">Self-attention</button>
+          <button type="button" class="chip" data-preset="How does retrieval-augmented generation mitigate hallucination?">Hallucination</button>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="run-query">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Run RAG-Fusion
+          </button>
+          <button type="button" class="btn btn-secondary" id="run-compare">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>
+            Full Comparison
+          </button>
+        </div>
+        <p class="hint" id="query-hint">Press a preset or type a question, then choose a run mode.</p>
+      </section>
+
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/render.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

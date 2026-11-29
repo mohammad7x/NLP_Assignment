@@ -1,0 +1,122 @@
+[
+  {
+    "doc_id": "doc_transformer",
+    "title": "Transformer Architecture and Multi-Head Attention",
+    "category": "Deep Learning Architecture",
+    "text": "Introduced by Vaswani et al. in 'Attention Is All You Need' (2017), the Transformer architecture eliminated recurrent and convolutional connections in favor of self-attention mechanisms. The model relies on an encoder-decoder framework. The encoder maps an input sequence of symbol representations to continuous representations, and the decoder generates an output sequence one element at a time. Each encoder layer contains two sub-layers: a multi-head self-attention mechanism and a position-wise fully connected feed-forward network. Residual connections around each sub-layer followed by layer normalization stabilize training. Positional encodings are injected to inject information about the relative or absolute position of tokens in the sequence.",
+    "metadata": {
+      "source": "Vaswani et al. (2017)",
+      "keywords": ["transformer", "self-attention", "encoder", "decoder", "residual connections", "positional encoding"]
+    }
+  },
+  {
+    "doc_id": "doc_attention",
+    "title": "Scaled Dot-Product and Multi-Head Attention Mechanism",
+    "category": "Deep Learning Mechanisms",
+    "text": "The core computation of modern NLP models is the Scaled Dot-Product Attention. Given queries Q, keys K of dimension d_k, and values V of dimension d_v, the attention matrix is computed as softmax((Q @ K.T) / sqrt(d_k)) @ V. The scaling factor 1/sqrt(d_k) prevents dot products from growing large in high-dimensional spaces, which would push the softmax function into regions with extremely small gradients. Multi-Head Attention extends this by linearly projecting queries, keys, and values h times with different learned parameter matrices, performing attention in parallel across multiple subspaces, and concatenating the outputs before a final projection.",
+    "metadata": {
+      "source": "Vaswani et al. (2017)",
+      "keywords": ["attention", "scaled dot-product", "queries keys values", "multi-head", "softmax", "gradients"]
+    }
+  },
+  {
+    "doc_id": "doc_bert",
+    "title": "BERT: Pre-training Deep Bidirectional Transformers",
+    "category": "Pretrained Language Models",
+    "text": "BERT (Bidirectional Encoder Representations from Transformers), introduced by Devlin et al. (2018), revolutionized transfer learning in NLP. Unlike previous autoregressive models (such as GPT) that read text left-to-right, BERT pre-trains bidirectional representations by jointly conditioning on both left and right context in all layers. It uses two unsupervised tasks: Masked Language Modeling (MLM), where 15% of tokens are randomly masked and predicted, and Next Sentence Prediction (NSP). Fine-tuning BERT on downstream tasks (such as sentiment analysis, question answering, and NER) requires only adding a classification head, yielding state-of-the-art results.",
+    "metadata": {
+      "source": "Devlin et al. (2018)",
+      "keywords": ["bert", "bidirectional", "masked language model", "pre-training", "fine-tuning", "transfer learning"]
+    }
+  },
+  {
+    "doc_id": "doc_word_embeddings",
+    "title": "Word Embeddings: Word2Vec, GloVe, and FastText",
+    "category": "Representation Learning",
+    "text": "Distributed word representations map discrete tokens into dense continuous vector spaces where semantic similarity corresponds to geometric distance. Word2Vec (Mikolov et al., 2013) introduced Continuous Bag-of-Words (CBOW) to predict target words from context, and Skip-gram to predict context words from a target word, trained with negative sampling. GloVe (Pennington et al., 2014) combines local context window methods with global matrix factorization of word co-occurrence statistics. FastText (Bojanowski et al., 2017) enriched representations by treating words as bags of character n-grams, enabling robust embeddings for rare and out-of-vocabulary words.",
+    "metadata": {
+      "source": "Mikolov et al., Pennington et al., Bojanowski et al.",
+      "keywords": ["embeddings", "word2vec", "glove", "fasttext", "skip-gram", "cbow", "subword n-grams"]
+    }
+  },
+  {
+    "doc_id": "doc_naive_rag",
+    "title": "Standard Naive RAG Architecture and Retrieval Bottlenecks",
+    "category": "Information Retrieval & RAG",
+    "text": "Standard Naive Retrieval-Augmented Generation (RAG) follows a linear pipeline: a user submits a raw query, an embedding model converts the query into a single dense vector, a vector database performs similarity search (such as top-k cosine similarity), and the retrieved passages are fed into an LLM prompt as context. However, Naive RAG suffers from severe limitations: raw user queries are often imprecise, ambiguous, or poorly phrased; a single vector lookup misses complementary perspectives; similarity score distributions vary wildly across query formulations; and vector databases can retrieve irrelevant chunks that cause LLM distraction or hallucination.",
+    "metadata": {
+      "source": "Lewis et al. (2020), Gao et al. (2023)",
+      "keywords": ["naive rag", "retrieval bottlenecks", "vector search", "top-k", "hallucination", "semantic mismatch"]
+    }
+  },
+  {
+    "doc_id": "doc_rag_fusion",
+    "title": "RAG-Fusion: A New Take on Retrieval-Augmented Generation",
+    "category": "RAG Innovations",
+    "text": "RAG-Fusion, proposed by Zackary Rackauckas (arXiv:2402.03367, 2024), addresses the vulnerabilities of traditional RAG by combining multi-query generation and Reciprocal Rank Fusion (RRF). Instead of relying on a single raw user query, RAG-Fusion employs an LLM to generate multiple diverse query variations from different perspectives, queries a vector store for each generated query, pools the disparate retrieved document lists, and re-ranks them using RRF. The top-ranked fused documents are selected as rich, balanced context for final generative synthesis. This overcomes query ambiguity, surfaces overlooked documents, and significantly boosts answer relevance.",
+    "metadata": {
+      "source": "Rackauckas (2024) arXiv:2402.03367",
+      "keywords": ["rag-fusion", "multi-query", "reciprocal rank fusion", "rrf", "re-ranking", "retrieval-augmented generation"]
+    }
+  },
+  {
+    "doc_id": "doc_rrf",
+    "title": "Reciprocal Rank Fusion (RRF) Algorithm and the k=60 Constant",
+    "category": "Information Retrieval Algorithms",
+    "text": "Reciprocal Rank Fusion (RRF) is an unsupervised ranking fusion method developed by Cormack, Clarke, and Buettcher (SIGIR 2009). The formula is RRF_score(d) = sum_{q in Q} 1 / (k + rank(d, q)), where rank(d, q) is the 1-based position of document d in the results for query q, and k is a smoothing constant typically set to 60. Unlike score-based fusion methods that suffer when retrieval score scales differ between models or queries, RRF operates purely on ordinal ranks. The parameter k=60 ensures that high-ranking positions are rewarded without giving extreme or disproportionate advantage to solitary top-1 outliers.",
+    "metadata": {
+      "source": "Cormack et al. (SIGIR 2009)",
+      "keywords": ["reciprocal rank fusion", "rrf", "ranking fusion", "k=60", "ordinal rank", "rank aggregation"]
+    }
+  },
+  {
+    "doc_id": "doc_vector_db",
+    "title": "Vector Databases and Approximate Nearest Neighbor Search",
+    "category": "Vector Infrastructure",
+    "text": "Vector databases (such as Milvus, Pinecone, Qdrant, Chroma, and FAISS) store high-dimensional embeddings and provide Approximate Nearest Neighbor (ANN) search. Traditional exact k-NN computation scales linearly O(N * D) with dataset size N and vector dimension D, becoming intractable for millions of vectors. Vector databases employ graph-based indexing such as HNSW (Hierarchical Navigable Small World) or cluster-based indexing such as IVF (Inverted File) with product quantization (PQ). Similarity metrics commonly include Cosine Similarity, Dot Product, and Euclidean (L2) Distance.",
+    "metadata": {
+      "source": "Malkov & Yashunin (2018), Johnson et al. (FAISS)",
+      "keywords": ["vector database", "approximate nearest neighbor", "ann", "hnsw", "ivf", "cosine similarity"]
+    }
+  },
+  {
+    "doc_id": "doc_prompt_eng",
+    "title": "Prompt Engineering: Few-Shot, Chain-of-Thought, and Query Expansion",
+    "category": "Generative AI Methods",
+    "text": "Prompt engineering optimizes instructions provided to Large Language Models without updating model weights. Key paradigms include Zero-Shot prompting (direct task instruction), Few-Shot prompting (providing demonstrative input-output exemplars in context), and Chain-of-Thought (CoT) prompting (eliciting step-by-step intermediate reasoning before the final answer). In search and retrieval pipelines, prompt-driven query expansion and multi-query generation allow LLMs to reformulate vague user questions into precise, multi-faceted search queries targeting diverse aspects of a topic.",
+    "metadata": {
+      "source": "Brown et al. (2020), Wei et al. (2022)",
+      "keywords": ["prompt engineering", "few-shot", "chain-of-thought", "query expansion", "multi-query", "zero-shot"]
+    }
+  },
+  {
+    "doc_id": "doc_nlp_metrics",
+    "title": "Evaluation Metrics in Information Retrieval and RAG Systems",
+    "category": "Evaluation & Benchmarking",
+    "text": "Evaluating retrieval and generation quality requires quantitative metrics across both stages. Retrieval metrics evaluate ranking effectiveness: Precision@k measures the fraction of relevant documents in top k; Recall@k measures the fraction of all relevant documents captured; Mean Reciprocal Rank (MRR) evaluates the position of the first relevant document; and Normalized Discounted Cumulative Gain (NDCG) accounts for graded relevance and position discounts. RAG generation quality is assessed using RAG Triad metrics: Context Relevance, Groundedness (Faithfulness), and Answer Relevance.",
+    "metadata": {
+      "source": "Manning et al., Ragas Framework",
+      "keywords": ["metrics", "precision", "recall", "mrr", "ndcg", "groundedness", "faithfulness", "answer relevance"]
+    }
+  },
+  {
+    "doc_id": "doc_fine_tuning",
+    "title": "LLM Adaptation: Pre-training vs Fine-Tuning vs RAG",
+    "category": "Model Adaptation",
+    "text": "There are three primary strategies to adapt language models to specific domains or tasks. Pre-training trains foundation models from scratch on trillions of tokens, capturing general linguistic structures at immense compute cost. Supervised Fine-Tuning (SFT) and Parameter-Efficient Fine-Tuning (PEFT/LoRA) update weights on domain-specific datasets to adjust style, tone, or task behavior. Retrieval-Augmented Generation (RAG) keeps model weights frozen and retrieves dynamic, up-to-date factual documents at inference time, providing verifiable citations and preventing factual staleness.",
+    "metadata": {
+      "source": "Hu et al. (LoRA, 2021), Gao et al. (2023)",
+      "keywords": ["fine-tuning", "lora", "peft", "rag", "pre-training", "model adaptation"]
+    }
+  },
+  {
+    "doc_id": "doc_hallucination",
+    "title": "Hallucination Mitigation in LLMs via Grounded Retrieval Context",
+    "category": "AI Safety & Trustworthiness",
+    "text": "Hallucination occurs when an LLM produces syntactically fluent and confident statements that are factually false or ungrounded. Causes include statistical token prediction biases, parametric knowledge gaps, and sycophancy. Retrieval-Augmented Generation mitigates hallucinations by grounding generation strictly within retrieved source passages. By constraining the model to cite specific context chunks and refusing to fabricate answers when evidence is absent, RAG transforms generative models from unverified creative generators into reliable, attributable question-answering systems.",
+    "metadata": {
+      "source": "Ji et al. (2023), Huang et al. (2023)",
+      "keywords": ["hallucination", "grounding", "citations", "attribution", "factuality", "safety"]
+    }
+  }
+]
